@@ -10,12 +10,12 @@
     setTimeout(() => {
       const preloader = document.getElementById('preloader');
       if (preloader) preloader.classList.add('hidden');
-    }, 1800);
+    }, 420);
   });
 
   /* === MOTION PREFERENCE === */
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = window.matchMedia('(pointer: fine)').matches;
+  const finePointer = false;
 
   /* === HERO SPOTLIGHT (mouse-follow glow) === */
   const heroBg = document.querySelector('.hero-bg');
@@ -704,6 +704,35 @@
       });
     }, { threshold: 0.15 });
     grids.forEach(g => obs.observe(g));
+  })();
+
+  /* === LINKEDIN-STYLE DYNAMIC EXPERIENCE DURATIONS === */
+  (function updateExperienceDurations() {
+    const now = new Date();
+    const formatDuration = (startValue, endValue) => {
+      const [startYear, startMonth] = startValue.split('-').map(Number);
+      const end = endValue
+        ? endValue.split('-').map(Number)
+        : [now.getFullYear(), now.getMonth() + 1];
+
+      let months = (end[0] - startYear) * 12 + (end[1] - startMonth);
+      months = Math.max(1, months + 1);
+
+      const years = Math.floor(months / 12);
+      const remainingMonths = months % 12;
+      if (years && remainingMonths) return `${years} yr ${remainingMonths} mos`;
+      if (years) return `${years} yr${remainingMonths ? ` ${remainingMonths} mos` : ''}`;
+      return `${remainingMonths} mos`;
+    };
+
+    document.querySelectorAll('.dynamic-duration').forEach(el => {
+      el.textContent = formatDuration(el.dataset.start, el.dataset.end);
+    });
+
+    const siemensDuration = document.getElementById('siemensDuration');
+    if (siemensDuration) {
+      siemensDuration.textContent = formatDuration(siemensDuration.dataset.start);
+    }
   })();
 
   console.log('%cThoraj Mamidala Portfolio', 'color: #ffffff; font-size: 1.2rem; font-weight: bold;');
