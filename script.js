@@ -1,453 +1,206 @@
-/* =====================================================
+/* =====================================================================
    THORAJ MAMIDALA — PORTFOLIO SCRIPT
-   ===================================================== */
+   ---------------------------------------------------------------------
+   Vanilla JS, no dependencies. Every feature is a small, self-contained
+   block. Keep it lightweight: no cursor effects, canvas, parallax or
+   per-mousemove work (they caused scroll lag before).
+
+   Features
+     1. Preloader + hero entrance
+     2. Scroll state (navbar, progress bar, back-to-top) — one rAF handler
+     3. Mobile menu
+     4. Active nav link
+     5. Reveal-on-scroll
+     6. Stat counters
+     7. Skill bars
+     8. Project filter
+     9. Contact form (opens the visitor's email client)
+    10. Dynamic experience durations (LinkedIn-style "1 yr 3 mos")
+   ===================================================================== */
 
 (function () {
   'use strict';
 
-  /* === PRELOADER === */
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  /* 1. PRELOADER + HERO ENTRANCE ---------------------------------------- */
+  const revealHero = () => {
+    $$('.hero .reveal-up, .hero .reveal-right').forEach((el, i) => {
+      el.style.transitionDelay = `${i * 80}ms`;
+      el.classList.add('visible');
+    });
+  };
+
   window.addEventListener('load', () => {
     setTimeout(() => {
-      const preloader = document.getElementById('preloader');
-      if (preloader) preloader.classList.add('hidden');
-    }, 1800);
+      $('#preloader')?.classList.add('hidden');
+      revealHero();
+    }, reduceMotion ? 0 : 400);
   });
 
-  /* === MOTION PREFERENCE === */
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = window.matchMedia('(pointer: fine)').matches;
+  /* 2. SCROLL STATE ------------------------------------------------------ */
+  const navbar = $('#navbar');
+  const progress = $('#scrollProgress');
+  const backToTop = $('#backToTop');
+  let ticking = false;
 
-  /* === HERO SPOTLIGHT (mouse-follow glow) === */
-  const heroBg = document.querySelector('.hero-bg');
-  const heroSection = document.getElementById('home');
-
-  if (heroBg && heroSection && finePointer && !reduceMotion) {
-    let rafId = null;
-    heroSection.addEventListener('mousemove', (e) => {
-      if (rafId) return;
-      rafId = requestAnimationFrame(() => {
-        const mx = (e.clientX / window.innerWidth) * 100;
-        const my = (e.clientY / window.innerHeight) * 100;
-        heroBg.style.setProperty('--mx', mx + '%');
-        heroBg.style.setProperty('--my', my + '%');
-        rafId = null;
-      });
-    });
-  }
-
-  /* === CUSTOM CURSOR (premium dot + smooth ring) === */
-  const cursorDot = document.getElementById('cursor');
-  const cursorRing = document.getElementById('cursorFollower');
-
-  if (cursorDot && cursorRing && finePointer && !reduceMotion) {
-    document.documentElement.style.cursor = 'none';
-
-    let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
-    let ringX = mouseX, ringY = mouseY;
-    let visible = false;
-
-    window.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX; mouseY = e.clientY;
-      cursorDot.style.left = mouseX + 'px';
-      cursorDot.style.top = mouseY + 'px';
-      if (!visible) {
-        visible = true;
-        cursorDot.classList.add('is-active');
-        cursorRing.classList.add('is-active');
-      }
-    });
-
-    document.addEventListener('mouseleave', () => {
-      visible = false;
-      cursorDot.classList.remove('is-active');
-      cursorRing.classList.remove('is-active');
-    });
-
-    // Smooth ring follow
-    (function animateRing() {
-      ringX += (mouseX - ringX) * 0.16;
-      ringY += (mouseY - ringY) * 0.16;
-      cursorRing.style.left = ringX + 'px';
-      cursorRing.style.top = ringY + 'px';
-      requestAnimationFrame(animateRing);
-    })();
-
-    // Grow over interactive elements
-    const hoverSel = 'a, button, .btn-primary, .btn-secondary, .nav-link, .nav-contact-btn, input, textarea, .project-card, .social-link, .filter-btn';
-    document.addEventListener('mouseover', (e) => {
-      if (e.target.closest(hoverSel)) {
-        cursorDot.classList.add('cursor-hover');
-        cursorRing.classList.add('cursor-hover');
-      }
-    });
-    document.addEventListener('mouseout', (e) => {
-      if (e.target.closest(hoverSel)) {
-        cursorDot.classList.remove('cursor-hover');
-        cursorRing.classList.remove('cursor-hover');
-      }
-    });
-  }
-
-  /* === NAVBAR SCROLL EFFECT === */
-  const navbar = document.getElementById('navbar');
-
-  function handleNavbarScroll() {
-    if (window.scrollY > 40) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
-  }
-
-  window.addEventListener('scroll', handleNavbarScroll, { passive: true });
-  handleNavbarScroll();
-
-  /* === MOBILE MENU === */
-  const navBurger = document.getElementById('navBurger');
-  const mobileMenu = document.getElementById('mobileMenu');
-
-  navBurger?.addEventListener('click', () => {
-    navBurger.classList.toggle('open');
-    mobileMenu.classList.toggle('open');
-    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
-  });
-
-  document.querySelectorAll('.mobile-link').forEach(link => {
-    link.addEventListener('click', () => {
-      navBurger.classList.remove('open');
-      mobileMenu.classList.remove('open');
-      document.body.style.overflow = '';
-    });
-  });
-
-  /* === ACTIVE NAV LINK === */
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-link');
-
-  const navObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        navLinks.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === '#' + entry.target.id) {
-            link.classList.add('active');
-          }
-        });
-      }
-    });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-
-  sections.forEach(section => navObserver.observe(section));
-
-  /* === SCROLL REVEAL === */
-  const revealEls = document.querySelectorAll('.reveal-up, .reveal-right');
-
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-
-  revealEls.forEach(el => revealObserver.observe(el));
-
-  /* === COUNTER ANIMATION === */
-  function animateCounter(el, target, decimals, duration = 1500) {
-    let start = null;
-    const startVal = 0;
-
-    function step(timestamp) {
-      if (!start) start = timestamp;
-      const progress = Math.min((timestamp - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = startVal + (target - startVal) * eased;
-      el.textContent = current.toFixed(decimals);
-      if (progress < 1) requestAnimationFrame(step);
-    }
-
-    requestAnimationFrame(step);
-  }
-
-  const statNums = document.querySelectorAll('.stat-num');
-  const statObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const el = entry.target;
-        const target = parseFloat(el.getAttribute('data-target'));
-        const decimals = parseInt(el.getAttribute('data-decimal') || '0');
-        animateCounter(el, target, decimals);
-        statObserver.unobserve(el);
-      }
-    });
-  }, { threshold: 0.5 });
-
-  statNums.forEach(el => statObserver.observe(el));
-
-  /* === SKILL BAR ANIMATION === */
-  const skillFills = document.querySelectorAll('.skill-fill');
-
-  const skillObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const el = entry.target;
-        const width = el.getAttribute('data-width');
-        setTimeout(() => { el.style.width = width + '%'; }, 200);
-        skillObserver.unobserve(el);
-      }
-    });
-  }, { threshold: 0.2 });
-
-  skillFills.forEach(el => skillObserver.observe(el));
-
-  /* === PROJECT FILTER === */
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('.project-card');
-
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const filter = btn.getAttribute('data-filter');
-
-      // Update active button
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      // Filter cards with animation
-      projectCards.forEach(card => {
-        const category = card.getAttribute('data-category');
-        if (filter === 'all' || category === filter) {
-          card.classList.remove('hidden');
-          card.style.animation = 'none';
-          requestAnimationFrame(() => {
-            card.style.animation = '';
-          });
-        } else {
-          card.classList.add('hidden');
-        }
-      });
-    });
-  });
-
-  /* === SMOOTH SCROLL === */
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', (e) => {
-      const href = anchor.getAttribute('href');
-      if (href === '#') return;
-
-      const target = document.querySelector(href);
-      if (target) {
-        e.preventDefault();
-        const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--navbar-h'));
-        const top = target.getBoundingClientRect().top + window.scrollY - navH;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
-    });
-  });
-
-  /* === BACK TO TOP === */
-  const backToTop = document.getElementById('backToTop');
+  const updateScrollState = () => {
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    navbar?.classList.toggle('scrolled', y > 40);
+    backToTop?.classList.toggle('visible', y > 500);
+    if (progress) progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    ticking = false;
+  };
 
   window.addEventListener('scroll', () => {
-    if (window.scrollY > 400) {
-      backToTop.classList.add('visible');
-    } else {
-      backToTop.classList.remove('visible');
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateScrollState);
     }
   }, { passive: true });
+  updateScrollState();
 
-  backToTop?.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  backToTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* 3. MOBILE MENU ------------------------------------------------------- */
+  const burger = $('#navBurger');
+  const mobileMenu = $('#mobileMenu');
+
+  const setMenu = (open) => {
+    burger?.classList.toggle('open', open);
+    mobileMenu?.classList.toggle('open', open);
+    burger?.setAttribute('aria-expanded', String(open));
+  };
+
+  burger?.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open')));
+  $$('.mobile-link').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+  /* 4. ACTIVE NAV LINK --------------------------------------------------- */
+  const navLinks = $$('.nav-link');
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+      });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  $$('section[id]').forEach((section) => navObserver.observe(section));
+
+  /* 5. REVEAL-ON-SCROLL -------------------------------------------------- */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  $$('.reveal-up, .reveal-right')
+    .filter((el) => !el.closest('.hero'))
+    .forEach((el) => revealObserver.observe(el));
+
+  /* 6. STAT COUNTERS ----------------------------------------------------- */
+  const animateCount = (el) => {
+    const target = Number(el.dataset.target) || 0;
+    if (reduceMotion) { el.textContent = target; return; }
+    const start = performance.now();
+    const duration = 1200;
+    const step = (now) => {
+      const t = Math.min((now - start) / duration, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      animateCount(entry.target);
+      counterObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.5 });
+  $$('.stat-num').forEach((el) => counterObserver.observe(el));
+
+  /* 7. SKILL BARS -------------------------------------------------------- */
+  const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.style.width = `${entry.target.dataset.width}%`;
+      skillObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.3 });
+  $$('.skill-fill').forEach((el) => skillObserver.observe(el));
+
+  /* 8. PROJECT FILTER ---------------------------------------------------- */
+  const filterButtons = $$('.filter-btn');
+  const projectCards = $$('.project-card');
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+      filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
+      projectCards.forEach((card) => {
+        const show = filter === 'all' || card.dataset.category === filter;
+        card.classList.toggle('hidden', !show);
+        if (show) card.classList.add('visible');
+      });
+    });
   });
 
-  /* === CONTACT FORM === */
-  const form = document.getElementById('contactForm');
+  /* 9. CONTACT FORM ------------------------------------------------------ */
+  const form = $('#contactForm');
 
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
 
-    const name = document.getElementById('name');
-    const email = document.getElementById('email');
-    const message = document.getElementById('message');
-    const nameErr = document.getElementById('nameErr');
-    const emailErr = document.getElementById('emailErr');
-    const msgErr = document.getElementById('msgErr');
-
-    let valid = true;
-
-    // Reset
-    [nameErr, emailErr, msgErr].forEach(el => { if (el) el.textContent = ''; });
-    [name, email, message].forEach(el => { if (el) el.style.borderColor = ''; });
-
-    // Validate name
-    if (!name?.value.trim()) {
-      if (nameErr) nameErr.textContent = 'Please enter your name.';
-      if (name) name.style.borderColor = 'var(--accent-rose)';
-      valid = false;
-    }
-
-    // Validate email
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!email?.value.trim() || !emailRegex.test(email.value)) {
-      if (emailErr) emailErr.textContent = 'Please enter a valid email address.';
-      if (email) email.style.borderColor = 'var(--accent-rose)';
-      valid = false;
-    }
-
-    // Validate message
-    if (!message?.value.trim() || message.value.trim().length < 10) {
-      if (msgErr) msgErr.textContent = 'Message must be at least 10 characters.';
-      if (message) message.style.borderColor = 'var(--accent-rose)';
-      valid = false;
-    }
-
-    if (valid) {
-      const btn = form.querySelector('.btn-submit');
-      const original = btn.innerHTML;
-      btn.innerHTML = '<span>Message Sent!</span> <i class="fas fa-check"></i>';
-      btn.style.background = 'var(--accent-green)';
-      btn.disabled = true;
-
-      setTimeout(() => {
-        btn.innerHTML = original;
-        btn.style.background = '';
-        btn.disabled = false;
-        form.reset();
-      }, 3500);
-    }
-  });
-
-  /* === HERO REVEAL STAGGER === */
-  const heroEls = document.querySelectorAll('.hero .reveal-up, .hero .reveal-right');
-  heroEls.forEach((el, i) => {
-    el.style.transitionDelay = (i * 0.12) + 's';
-    // Trigger after preloader
-    setTimeout(() => { el.classList.add('visible'); }, 1900 + i * 120);
-  });
-
-  /* === HOVER LIFT ON PROJECT CARDS === */
-  document.querySelectorAll('.project-card').forEach(card => {
-    card.addEventListener('mouseenter', () => {
-      card.style.transform = 'translateY(-6px)';
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-    });
-  });
-
-  /* === MAGNETIC BUTTONS === */
-  if (finePointer && !reduceMotion) {
-    document.querySelectorAll('.btn-primary, .btn-secondary, .nav-contact-btn, .back-to-top').forEach(btn => {
-      btn.addEventListener('mousemove', (e) => {
-        const rect = btn.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
-        btn.style.transform = `translate(${x * 0.25}px, ${y * 0.35}px)`;
-      });
-      btn.addEventListener('mouseleave', () => {
-        btn.style.transform = '';
-      });
-    });
-
-    /* === SUBTLE PROFILE TILT === */
-    const profile = document.querySelector('.hero-profile');
-    const ring = document.querySelector('.profile-ring');
-    if (profile && ring) {
-      profile.addEventListener('mousemove', (e) => {
-        const rect = profile.getBoundingClientRect();
-        const px = (e.clientX - rect.left) / rect.width - 0.5;
-        const py = (e.clientY - rect.top) / rect.height - 0.5;
-        ring.style.transform = `translateY(-6px) rotateX(${py * -8}deg) rotateY(${px * 10}deg)`;
-      });
-      profile.addEventListener('mouseleave', () => {
-        ring.style.transform = '';
-      });
-    }
-  }
-
-  /* === SCROLL PROGRESS BAR === */
-  const scrollProgress = document.getElementById('scrollProgress');
-  if (scrollProgress) {
-    const updateProgress = () => {
-      const doc = document.documentElement;
-      const max = doc.scrollHeight - doc.clientHeight;
-      const pct = max > 0 ? doc.scrollTop / max : 0;
-      scrollProgress.style.transform = `scaleX(${pct})`;
+    const fields = {
+      name: { input: $('#name'), error: $('#nameErr'), message: 'Please enter your name.',
+        valid: (v) => v.length > 0 },
+      email: { input: $('#email'), error: $('#emailErr'), message: 'Please enter a valid email address.',
+        valid: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+      message: { input: $('#message'), error: $('#msgErr'), message: 'Message must be at least 10 characters.',
+        valid: (v) => v.length >= 10 },
     };
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', updateProgress, { passive: true });
-    updateProgress();
-  }
 
-  /* === CARD SPOTLIGHT + 3D TILT (cursor-driven) === */
-  if (finePointer && !reduceMotion) {
-    const tiltCards = document.querySelectorAll('.project-card, .cert-card');
-    tiltCards.forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const px = (x / rect.width) * 100;
-        const py = (y / rect.height) * 100;
-        const rx = (y / rect.height - 0.5) * -7;
-        const ry = (x / rect.width - 0.5) * 7;
-        card.style.setProperty('--px', px + '%');
-        card.style.setProperty('--py', py + '%');
-        card.style.transform = `translateY(-6px) perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
-      });
+    let isValid = true;
+    Object.values(fields).forEach(({ input, error, message, valid }) => {
+      const ok = valid(input.value.trim());
+      input.classList.toggle('is-invalid', !ok);
+      error.textContent = ok ? '' : message;
+      if (!ok) isValid = false;
     });
+    if (!isValid) return;
 
-    /* === BUTTON GLOSS FOLLOW (--shine-x) === */
-    document.querySelectorAll('.btn-primary, .btn-submit, .nav-contact-btn').forEach(btn => {
-      btn.addEventListener('mousemove', (e) => {
-        const rect = btn.getBoundingClientRect();
-        const sx = ((e.clientX - rect.left) / rect.width) * 100;
-        btn.style.setProperty('--shine-x', sx + '%');
-      });
-    });
-  }
-
-  /* === SECTION HEADING WORD REVEAL === */
-  document.querySelectorAll('[data-split]').forEach(el => {
-    const words = el.textContent.trim().split(/\s+/);
-    el.innerHTML = words
-      .map(w => `<span class="split-line"><span class="split-word">${w}</span></span>`)
-      .join(' ');
+    const subject = encodeURIComponent($('#subject').value.trim() || 'Portfolio enquiry');
+    const body = encodeURIComponent(
+      `Name: ${fields.name.input.value.trim()}\nEmail: ${fields.email.input.value.trim()}\n\n${fields.message.input.value.trim()}`
+    );
+    window.location.href = `mailto:thoraj2004@gmail.com?subject=${subject}&body=${body}`;
+    form.reset();
   });
-  const splitObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const words = entry.target.querySelectorAll('.split-word');
-        words.forEach((w, i) => {
-          setTimeout(() => w.classList.add('in'), i * 90);
-        });
-        splitObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.3 });
-  document.querySelectorAll('[data-split]').forEach(el => splitObserver.observe(el));
 
-  /* === SUBTLE PARALLAX ON GLOBAL BLOBS === */
-  if (!reduceMotion) {
-    const blobs = document.querySelectorAll('.fx-blob');
-    let blobTicking = false;
-    window.addEventListener('scroll', () => {
-      if (blobTicking) return;
-      blobTicking = true;
-      requestAnimationFrame(() => {
-        const y = window.scrollY;
-        blobs.forEach((b, i) => {
-          const speed = (i + 1) * 0.04;
-          b.style.translate = `0 ${y * speed}px`;
-        });
-        blobTicking = false;
-      });
-    }, { passive: true });
-  }
+  /* 10. DYNAMIC EXPERIENCE DURATIONS ------------------------------------
+     data-start="YYYY-MM" and optional data-end="YYYY-MM" (omit = present).
+     Counts both start and end months inclusively, like LinkedIn.        */
+  const formatDuration = (start, end) => {
+    const now = new Date();
+    const [sy, sm] = start.split('-').map(Number);
+    const [ey, em] = end ? end.split('-').map(Number) : [now.getFullYear(), now.getMonth() + 1];
+    const months = Math.max(1, (ey - sy) * 12 + (em - sm) + 1);
+    const years = Math.floor(months / 12);
+    const rest = months % 12;
+    const parts = [];
+    if (years) parts.push(`${years} yr${years > 1 ? 's' : ''}`);
+    if (rest) parts.push(`${rest} mo${rest > 1 ? 's' : ''}`);
+    return parts.join(' ');
+  };
 
-  console.log('%cThoraj Mamidala Portfolio', 'color: #ffffff; font-size: 1.2rem; font-weight: bold;');
-  console.log('%cData Engineer · Builder · Problem Solver', 'color: #808080;');
+  $$('[data-start]').forEach((el) => {
+    el.textContent = formatDuration(el.dataset.start, el.dataset.end);
+  });
 })();
