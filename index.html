@@ -15,7 +15,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" type="image/png" href="./assets/images/avatar.png">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
 
   <script type="application/ld+json">
   {
@@ -24,21 +26,12 @@
     "name": "Thoraj Mamidala",
     "jobTitle": "Software Developer",
     "worksFor": {"@type": "Organization", "name": "Siemens Healthineers"},
-    "sameAs": ["https://github.com/ThorajM","https://linkedin.com/in/thorajmamidala/"]
+    "sameAs": ["https://github.com/ThorajM","https://www.linkedin.com/in/thorajmamidala/"]
   }
   </script>
 </head>
 
 <body>
-  <!-- Cinematic global background -->
-  <div class="fx-bg" aria-hidden="true">
-    <span class="fx-blob b1"></span>
-    <span class="fx-blob b2"></span>
-    <span class="fx-blob b3"></span>
-    <div class="fx-grid"></div>
-  </div>
-  <div class="fx-grain" aria-hidden="true"></div>
-
   <!-- Scroll progress -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
@@ -46,22 +39,18 @@
   <div class="preloader" id="preloader">
     <div class="preloader-inner">
       <div class="preloader-avatar">
-        <img src="./avater_logo.png" alt="Thoraj Mamidala" />
+        <img src="./assets/images/avatar.png" alt="Thoraj Mamidala" />
       </div>
       <div class="preloader-bar"><div class="preloader-fill"></div></div>
     </div>
   </div>
-
-  <!-- Cursor -->
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-follower" id="cursorFollower"></div>
 
   <!-- Navbar -->
   <nav class="navbar" id="navbar">
     <div class="nav-inner">
       <a href="#home" class="nav-brand">
         <span class="brand-avatar">
-          <img src="./avater_logo.png" alt="Thoraj Mamidala" />
+          <img src="./assets/images/avatar.png" alt="Thoraj Mamidala" />
         </span>
         <span class="brand-name">Thoraj Mamidala</span>
       </a>
@@ -77,7 +66,7 @@
         <li><a href="#contact" class="nav-link nav-contact-btn" data-label="Contact">Contact</a></li>
       </ul>
 
-      <button class="nav-burger" id="navBurger" aria-label="Toggle menu">
+      <button class="nav-burger" id="navBurger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -103,7 +92,6 @@
       <span class="hero-stage-grid"></span>
       <span class="hero-stage-glow hero-stage-glow--1"></span>
       <span class="hero-stage-glow hero-stage-glow--2"></span>
-      <span class="hero-stage-noise"></span>
     </div>
 
     <div class="hero-content">
@@ -135,7 +123,7 @@
             <i class="fas fa-arrow-right"></i>
           </a>
           <a href="https://www.linkedin.com/in/thorajmamidala/" class="btn-secondary" target="_blank" rel="noopener">
-            <i class="fas fa-download"></i>
+            <i class="fab fa-linkedin-in"></i>
             <span>View LinkedIn</span>
           </a>
         </div>
@@ -144,7 +132,7 @@
           <a href="https://github.com/ThorajM" target="_blank" rel="noopener" aria-label="GitHub">
             <i class="fab fa-github"></i>
           </a>
-          <a href="https://linkedin.com/in/thorajmamidala/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <a href="https://www.linkedin.com/in/thorajmamidala/" target="_blank" rel="noopener" aria-label="LinkedIn">
             <i class="fab fa-linkedin"></i>
           </a>
           <a href="mailto:thoraj2004@gmail.com" aria-label="Email">
@@ -181,8 +169,7 @@
       </div>
       <div class="profile-frame">
         <div class="profile-frame-inner">
-          <img src="./th.png" alt="Thoraj Mamidala" class="profile-img" />
-          <span class="profile-scan" aria-hidden="true"></span>
+          <img src="./assets/images/profile.png" alt="Thoraj Mamidala" class="profile-img" />
         </div>
       </div>
     </div>
@@ -205,7 +192,7 @@
   <section class="section about-section" id="about">
     <div class="container">
       <div class="section-label reveal-up">01 — About</div>
-      <h2 class="section-heading reveal-up" data-split>Who I Am</h2>
+      <h2 class="section-heading reveal-up">Who I Am</h2>
 
       <div class="about-grid">
         <div class="about-text reveal-up">
@@ -267,14 +254,10 @@
 
   <!-- Statement Section -->
   <section class="statement-section" id="statement">
-    <div class="statement-fx" aria-hidden="true">
-      <span class="statement-grid"></span>
-      <span class="statement-glow"></span>
-      <span class="statement-quote">&ldquo;</span>
-    </div>
+    <span class="statement-quote" aria-hidden="true">&ldquo;</span>
     <div class="container">
       <p class="statement-eyebrow reveal-up">The work</p>
-      <h2 class="statement" data-split data-emphasis="scale, observable, production">I build data systems that are reliable at scale, observable by default, and ready for production.</h2>
+      <h2 class="statement">I build data systems that are reliable at <span class="kw">scale</span>, <span class="kw">observable</span> by default, and ready for <span class="kw">production</span>.</h2>
       <ul class="statement-pillars">
         <li class="statement-pillar reveal-up"><span class="pillar-dot"></span> Reliable at scale</li>
         <li class="statement-pillar reveal-up"><span class="pillar-dot"></span> Observable by default</li>
@@ -287,7 +270,7 @@
   <section class="section services-section" id="services">
     <div class="container">
       <div class="section-label reveal-up">02 — Services</div>
-      <h2 class="section-heading reveal-up" data-split>Services & Capabilities</h2>
+      <h2 class="section-heading reveal-up">Services & Capabilities</h2>
 
       <div class="services-grid">
         <div class="service-card reveal-up">
@@ -337,7 +320,7 @@
   <section class="section experience-section" id="experience">
     <div class="container">
       <div class="section-label reveal-up">03 — Experience</div>
-      <h2 class="section-heading reveal-up" data-split>Professional Journey</h2>
+      <h2 class="section-heading reveal-up">Professional Journey</h2>
       <div class="experience-card reveal-up">
         <div class="experience-company">
           <div class="company-logo" aria-label="Siemens Healthineers">
@@ -352,6 +335,7 @@
 
         <div class="role-list">
           <article class="role-item role-current">
+            <span class="role-marker" aria-hidden="true"></span>
             <div class="role-main">
               <div class="role-header">
                 <div>
@@ -393,10 +377,10 @@
   <section class="section education-section" id="education">
     <div class="container">
       <div class="section-label reveal-up">04 — Education</div>
-      <h2 class="section-heading reveal-up" data-split>Education</h2>
+      <h2 class="section-heading reveal-up">Education</h2>
       <div class="education-card reveal-up">
         <div class="education-logo" aria-label="Vellore Institute of Technology - Andhra Pradesh">
-          <img src="./vitap-logo.png" alt="VIT-AP" />
+          <img src="./assets/logos/vit-ap.png" alt="VIT-AP" />
         </div>
         <div class="education-main">
           <h3>Vellore Institute of Technology</h3>
@@ -407,10 +391,10 @@
     </div>
   </section>
 
-  <!-- CTA Banner (after Experience) -->
+  <!-- CTA Banner -->
   <section class="cta-banner" aria-label="Call to action">
     <div class="container">
-      <div class="cta-card reveal-up" data-tilt>
+      <div class="cta-card reveal-up">
         <div class="cta-card-fx" aria-hidden="true">
           <span class="cta-card-grid"></span>
           <span class="cta-card-glow"></span>
@@ -420,7 +404,7 @@
             <span class="cta-card-badge">
               <span class="cta-card-badge-dot"></span> Available for new projects
             </span>
-            <h2 class="cta-card-title" data-split>Let's build something that scales.</h2>
+            <h2 class="cta-card-title">Let's build something that scales.</h2>
           </div>
           <div class="cta-card-aside">
             <p class="cta-card-sub">
@@ -444,7 +428,7 @@
   <section class="section projects-section" id="projects">
     <div class="container">
       <div class="section-label reveal-up">05 — Projects</div>
-      <h2 class="section-heading reveal-up" data-split>Featured Work</h2>
+      <h2 class="section-heading reveal-up">Featured Work</h2>
 
       <div class="filter-bar reveal-up">
         <button class="filter-btn active" data-filter="all">All</button>
@@ -493,7 +477,7 @@
   <section class="section skills-section" id="skills">
     <div class="container">
       <div class="section-label reveal-up">06 — Skills</div>
-      <h2 class="section-heading reveal-up" data-split>Technical Expertise</h2>
+      <h2 class="section-heading reveal-up">Technical Expertise</h2>
 
       <div class="skills-layout">
         <div class="skills-bars reveal-up">
@@ -618,47 +602,47 @@
   <section class="section certs-section" id="certifications">
     <div class="container">
       <div class="section-label reveal-up">07 — Credentials</div>
-      <h2 class="section-heading reveal-up" data-split>Certifications & Awards</h2>
+      <h2 class="section-heading reveal-up">Certifications & Awards</h2>
 
       <div class="certs-grid">
         <div class="cert-card reveal-up">
-          <div class="cert-top"><div class="cert-icon-wrap cert-brand cert-snowflake"><img src="./assets/vendor/snowflake.svg" alt="Snowflake" /></div><span class="cert-badge cert-badge--blue">Professional</span></div>
+          <div class="cert-top"><div class="cert-icon-wrap"><img src="./assets/logos/snowflake.svg" alt="Snowflake" /></div><span class="cert-badge cert-badge--blue">Professional</span></div>
           <h3 class="cert-name">SnowPro Core Certification – COF 03</h3><p class="cert-org">Snowflake</p>
           <p class="cert-meta">Issued Nov 2026 · Expires Nov 2028</p><p class="cert-id">Credential ID 199735160</p>
           <div class="cert-footer"><span class="cert-year">Snowflake</span><a href="https://achieve.snowflake.com/ad2f5d57-9351-4b80-a958-c1e3e8f63db7" target="_blank" rel="noopener" class="cert-link-btn">Show credential <i class="fas fa-external-link-alt"></i></a></div>
         </div>
         <div class="cert-card reveal-up">
-          <div class="cert-top"><div class="cert-icon-wrap cert-brand"><img src="./assets/vendor/microsoft.svg" alt="Microsoft" /></div><span class="cert-badge cert-badge--green">Associate</span></div>
+          <div class="cert-top"><div class="cert-icon-wrap"><img src="./assets/logos/microsoft.svg" alt="Microsoft" /></div><span class="cert-badge cert-badge--green">Associate</span></div>
           <h3 class="cert-name">Microsoft Certified: Azure Databricks Data Engineer Associate</h3><p class="cert-org">Microsoft</p>
           <p class="cert-meta">Issued Oct 2026 · Expires Oct 2027</p><p class="cert-id">Credential ID 187EFE80962D72B3</p>
           <div class="cert-footer"><span class="cert-year">Microsoft</span><a href="https://learn.microsoft.com/en-in/users/thorajmamidala-8132/credentials/187efe80962d72b3?ref=https%3A%2F%2Fwww.linkedin.com%2F" target="_blank" rel="noopener" class="cert-link-btn">Show credential <i class="fas fa-external-link-alt"></i></a></div>
         </div>
         <div class="cert-card reveal-up">
-          <div class="cert-top"><div class="cert-icon-wrap cert-brand"><img src="./assets/vendor/microsoft.svg" alt="Microsoft" /></div><span class="cert-badge cert-badge--green">Associate</span></div>
+          <div class="cert-top"><div class="cert-icon-wrap"><img src="./assets/logos/microsoft.svg" alt="Microsoft" /></div><span class="cert-badge cert-badge--green">Associate</span></div>
           <h3 class="cert-name">Microsoft Certified: Fabric Data Engineer Associate</h3><p class="cert-org">Microsoft</p>
           <p class="cert-meta">Issued Oct 2026 · Expires Oct 2027</p><p class="cert-id">Credential ID 8FE1243FB39CA2D7</p>
           <div class="cert-footer"><span class="cert-year">Microsoft</span><a href="https://learn.microsoft.com/en-us/users/thorajmamidala-8132/credentials/8fe1243fb39ca2d7?ref=https%3A%2F%2Fwww.linkedin.com%2F" target="_blank" rel="noopener" class="cert-link-btn">Show credential <i class="fas fa-external-link-alt"></i></a></div>
         </div>
         <div class="cert-card reveal-up">
-          <div class="cert-top"><div class="cert-icon-wrap cert-brand cert-snowflake"><img src="./assets/vendor/snowflake.svg" alt="Snowflake" /></div><span class="cert-badge cert-badge--blue">Associate</span></div>
+          <div class="cert-top"><div class="cert-icon-wrap"><img src="./assets/logos/snowflake.svg" alt="Snowflake" /></div><span class="cert-badge cert-badge--blue">Associate</span></div>
           <h3 class="cert-name">SOL-C01 SnowPro Associate: Platform</h3><p class="cert-org">Snowflake</p>
           <p class="cert-meta">Issued Jan 2026 · Expires Jan 2028</p><p class="cert-id">Credential ID S131074-260114-SOL</p>
           <div class="cert-footer"><span class="cert-year">Snowflake</span><a href="https://achieve.snowflake.com/4976bffa-d123-4024-b197-a0950d469a33#acc.1LRJulqn" target="_blank" rel="noopener" class="cert-link-btn">Show credential <i class="fas fa-external-link-alt"></i></a></div>
         </div>
         <div class="cert-card reveal-up">
-          <div class="cert-top"><div class="cert-icon-wrap cert-brand"><img src="./assets/certifications/mongodb-associate-dba.png" alt="MongoDB Associate Database Administrator" /></div><span class="cert-badge cert-badge--purple">Database</span></div>
+          <div class="cert-top"><div class="cert-icon-wrap"><img src="./assets/logos/mongodb.png" alt="MongoDB Associate Database Administrator" /></div><span class="cert-badge cert-badge--purple">Database</span></div>
           <h3 class="cert-name">MongoDB Associate Database Administrator</h3><p class="cert-org">MongoDB</p>
           <p class="cert-meta">Professional database credential</p><p class="cert-id">MongoDB Associate certification</p>
           <div class="cert-footer"><span class="cert-year">MongoDB</span><a href="https://www.credly.com/badges/0291d952-01ae-4360-9c59-35f7da63c88e/linked_in_profile" target="_blank" rel="noopener" class="cert-link-btn">Show credential <i class="fas fa-external-link-alt"></i></a></div>
         </div>
         <div class="cert-card reveal-up">
-          <div class="cert-top"><div class="cert-icon-wrap cert-brand cert-aws-brand"><img src="./assets/vendor/aws.svg" alt="Amazon Web Services" /></div><span class="cert-badge cert-badge--blue">Foundational</span></div>
+          <div class="cert-top"><div class="cert-icon-wrap"><img src="./assets/logos/aws.svg" alt="Amazon Web Services" /></div><span class="cert-badge cert-badge--blue">Foundational</span></div>
           <h3 class="cert-name">AWS Certified Cloud Practitioner</h3><p class="cert-org">Amazon Web Services</p>
           <p class="cert-meta">Foundational AWS Cloud credential</p><p class="cert-id">AWS Cloud Practitioner certification</p>
           <div class="cert-footer"><span class="cert-year">AWS</span><a href="https://www.credly.com/badges/6839869d-98cd-46a4-a2f2-69d6781285c1/linked_in_profile" target="_blank" rel="noopener" class="cert-link-btn">Show credential <i class="fas fa-external-link-alt"></i></a></div>
         </div>
         <div class="cert-card reveal-up">
-          <div class="cert-top"><div class="cert-icon-wrap cert-brand"><img src="./assets/vendor/oracle.svg" alt="Oracle" /></div><span class="cert-badge cert-badge--purple">AI</span></div>
+          <div class="cert-top"><div class="cert-icon-wrap"><img src="./assets/logos/oracle.svg" alt="Oracle" /></div><span class="cert-badge cert-badge--purple">AI</span></div>
           <h3 class="cert-name">Oracle Cloud Infrastructure 2025 Certified Generative AI Professional</h3><p class="cert-org">Oracle</p>
           <p class="cert-meta">2025 Oracle Generative AI credential</p><p class="cert-id">OCI 2025 Professional certification</p>
           <div class="cert-footer"><span class="cert-year">Oracle</span><a href="https://www.linkedin.com/in/thorajmamidala/" target="_blank" rel="noopener" class="cert-link-btn">View profile <i class="fas fa-external-link-alt"></i></a></div>
@@ -680,7 +664,7 @@
   <section class="section contact-section" id="contact">
     <div class="container">
       <div class="section-label reveal-up">08 — Contact</div>
-      <h2 class="section-heading reveal-up" data-split>Let's Connect</h2>
+      <h2 class="section-heading reveal-up">Let's Connect</h2>
       <p class="section-subheading reveal-up">
         Whether it's an opportunity, collaboration, or just a conversation about technology — I'd love to hear from you.
       </p>
@@ -714,7 +698,7 @@
           <div class="contact-socials">
             <p class="cs-label">Find me on</p>
             <div class="cs-links">
-              <a href="https://linkedin.com/in/thorajmamidala/" target="_blank" rel="noopener" class="cs-btn">
+              <a href="https://www.linkedin.com/in/thorajmamidala/" target="_blank" rel="noopener" class="cs-btn">
                 <i class="fab fa-linkedin"></i> LinkedIn
               </a>
               <a href="https://github.com/ThorajM" target="_blank" rel="noopener" class="cs-btn">
@@ -766,27 +750,28 @@
       <div class="footer-inner">
         <div class="footer-left">
           <span class="footer-brand">
-            <span class="footer-avatar"><img src="./avater_logo.png" alt="Thoraj Mamidala" /></span>
+            <span class="footer-avatar"><img src="./assets/images/avatar.png" alt="Thoraj Mamidala" /></span>
             <span class="footer-logo">Thoraj Mamidala</span>
           </span>
-          <p class="footer-tagline">Data Engineer · Builder · Problem Solver</p>
+          <p class="footer-tagline">Software Developer · Data Engineer</p>
         </div>
         <div class="footer-links-col">
           <a href="#about">About</a>
+          <a href="#experience">Experience</a>
           <a href="#projects">Projects</a>
           <a href="#skills">Skills</a>
+          <a href="#certifications">Certifications</a>
           <a href="#contact">Contact</a>
-          <a href="https://www.linkedin.com/in/thorajmamidala/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
         <div class="footer-social-col">
-          <a href="https://linkedin.com/in/thorajmamidala/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i></a>
-          <a href="https://github.com/ThorajM" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
-          <a href="mailto:thoraj2004@gmail.com"><i class="fas fa-envelope"></i></a>
+          <a href="https://www.linkedin.com/in/thorajmamidala/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          <a href="https://github.com/ThorajM" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="mailto:thoraj2004@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
         </div>
       </div>
       <div class="footer-bottom">
         <p>© 2026 Thoraj Mamidala. All rights reserved.</p>
-        <p>Designed & Developed with <i class="fas fa-heart"></i></p>
+        <p>Bengaluru, India</p>
       </div>
     </div>
   </footer>
