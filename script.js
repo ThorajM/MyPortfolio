@@ -369,16 +369,17 @@
     if (valid) {
       const btn = form.querySelector('.btn-submit');
       const original = btn.innerHTML;
-      btn.innerHTML = '<span>Message Sent!</span> <i class="fas fa-check"></i>';
-      btn.style.background = 'var(--accent-green)';
-      btn.disabled = true;
-
+      const subjectValue = document.getElementById('subject')?.value.trim();
+      const subject = encodeURIComponent(subjectValue || 'Portfolio enquiry');
+      const body = encodeURIComponent(
+        `Name: ${name.value.trim()}\nEmail: ${email.value.trim()}\n\n${message.value.trim()}`
+      );
+      btn.innerHTML = '<span>Opening Email...</span> <i class="fas fa-paper-plane"></i>';
+      window.location.href = `mailto:thoraj2004@gmail.com?subject=${subject}&body=${body}`;
       setTimeout(() => {
         btn.innerHTML = original;
-        btn.style.background = '';
-        btn.disabled = false;
         form.reset();
-      }, 3500);
+      }, 1200);
     }
   });
 
