@@ -84,6 +84,8 @@ Dark **ink** bands (statement, CTA card, footer) create rhythm. Colour accents a
 | `--text` / `--text-muted` / `--text-faint` | `#1A1714` / `#5C564C` / `#8C8576` | Text hierarchy |
 | `--on-ink` / `--on-ink-muted` | cream / 68% cream | Text on dark backgrounds |
 | `--green` `--amber` `--blue` `--purple` `--rose` | muted | Icons and tags only. Green means "current/available". |
+| `--green-on-ink` | `#7FBF95` | Status dots on dark ink backgrounds |
+| `--logo-tile` | `#FFFFFF` | White tile behind official brand logos |
 
 ### Typography
 
@@ -114,7 +116,7 @@ Dark **ink** bands (statement, CTA card, footer) create rhythm. Colour accents a
 
 | Change | Where |
 |--------|-------|
-| New job / role | `#experience` → add an `<article class="role-item">` inside `.role-list`. Use `data-start="YYYY-MM"` (and `data-end` if finished) on a `<span>`; the duration is calculated automatically. Mark the current role with `role-current`. |
+| New job / role | `#experience` → add an `<article class="role-item">` inside `.role-list`. Use `data-start="YYYY-MM"` (and `data-end` if finished) on a `<span>`; the duration is calculated automatically. Mark the current role with `role-current`. To attach a role document (e.g. internship certificate), use an `<a class="internship-proof">` that links to the LinkedIn media/treasury URL. |
 | New certification | `#certifications` → copy a `.cert-card`. Put the logo in `assets/logos/`, and include the issue date, credential ID, and **direct verification URL**. Update the certification count in the hero metric and About stat. |
 | New project | `#projects` → copy a `.project-card` and set `data-category` to `web`, `ml`, or `security` to match a filter button |
 | Skills | `#skills` → `.skill-row` with `data-width="NN"` |
