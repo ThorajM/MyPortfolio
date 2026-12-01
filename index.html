@@ -34,7 +34,6 @@
 <body>
   <!-- Scroll progress -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-
   <!-- Preloader -->
   <div class="preloader" id="preloader">
     <div class="preloader-inner">
@@ -435,40 +434,66 @@
         <button class="filter-btn active" data-filter="all">All</button>
         <button class="filter-btn" data-filter="web">Web</button>
         <button class="filter-btn" data-filter="ml">Machine Learning</button>
-        <button class="filter-btn" data-filter="security">Security</button>
       </div>
 
       <div class="projects-grid" id="projectsGrid">
-        <div class="project-card reveal-up" data-category="ml">
-          <div class="pc-header"><div class="pc-icon pc-icon--rose"><i class="fas fa-chart-line"></i></div><div class="pc-links"><a href="https://github.com/ThorajM/online_shoppers_ml" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a></div></div>
-          <div class="pc-body"><div class="pc-category-tag pc-tag--rose">Machine Learning</div><h3 class="pc-title">ShopSense Purchase Prediction</h3><p class="pc-desc">A Streamlit dashboard comparing five binary classifiers on the UCI Online Shoppers dataset to predict purchase intent.</p><ul class="pc-features"><li>12,330 session records</li><li>Six-model evaluation metrics</li><li>Interactive Streamlit dashboard</li></ul></div>
-          <div class="pc-footer"><div class="pc-tech"><span>Python</span><span>Scikit-learn</span><span>Streamlit</span><span>Pandas</span></div></div>
-        </div>
-        <div class="project-card reveal-up" data-category="security">
-          <div class="pc-header"><div class="pc-icon pc-icon--amber"><i class="fas fa-shield-halved"></i></div><div class="pc-links"><a href="https://github.com/ThorajM/File-Sharing-System" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a></div></div>
-          <div class="pc-body"><div class="pc-category-tag pc-tag--amber">Secure Systems</div><h3 class="pc-title">FileShare</h3><p class="pc-desc">A secure cross-device file-sharing system with admin-approved access, OTP authentication, and JWT sessions.</p><ul class="pc-features"><li>Admin-controlled access</li><li>OTP and JWT authentication</li><li>LAN and internet sharing</li></ul></div>
-          <div class="pc-footer"><div class="pc-tech"><span>Node.js</span><span>Express</span><span>JWT</span><span>Nodemailer</span></div></div>
-        </div>
-        <div class="project-card reveal-up" data-category="web">
-          <div class="pc-header"><div class="pc-icon pc-icon--purple"><i class="fas fa-question-circle"></i></div><div class="pc-links"><a href="https://quiz-ripple.vercel.app" target="_blank" rel="noopener" title="Live Demo"><i class="fas fa-external-link-alt"></i></a><a href="https://github.com/ThorajM/QuizRipple" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a></div></div>
-          <div class="pc-body"><div class="pc-category-tag pc-tag--purple">Web Application</div><h3 class="pc-title">QuizRipple</h3><p class="pc-desc">A full-stack quiz application with a backend API and interactive frontend experience.</p><ul class="pc-features"><li>React-style frontend structure</li><li>Backend API integration</li><li>Deployed on Vercel</li></ul></div>
-          <div class="pc-footer"><div class="pc-tech"><span>JavaScript</span><span>Frontend</span><span>Backend</span><span>Vercel</span></div></div>
-        </div>
-        <div class="project-card reveal-up" data-category="web">
-          <div class="pc-header"><div class="pc-icon pc-icon--blue"><i class="fas fa-check-double"></i></div><div class="pc-links"><a href="https://to-do-list-five-beta-68.vercel.app" target="_blank" rel="noopener" title="Live Demo"><i class="fas fa-external-link-alt"></i></a><a href="https://github.com/ThorajM/To-Do-List" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a></div></div>
-          <div class="pc-body"><div class="pc-category-tag pc-tag--blue">Productivity App</div><h3 class="pc-title">To-Do List</h3><p class="pc-desc">A lightweight task-management web app for creating, tracking, and organizing daily activities.</p><ul class="pc-features"><li>Responsive interface</li><li>Interactive task controls</li><li>Deployed web experience</li></ul></div>
-          <div class="pc-footer"><div class="pc-tech"><span>JavaScript</span><span>HTML</span><span>CSS</span></div></div>
-        </div>
-        <div class="project-card reveal-up" data-category="web">
-          <div class="pc-header"><div class="pc-icon pc-icon--green"><i class="fas fa-globe"></i></div><div class="pc-links"><a href="https://github.com/ThorajM/FinAI" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a></div></div>
-          <div class="pc-body"><div class="pc-category-tag pc-tag--green">Web Application</div><h3 class="pc-title">FinAI</h3><p class="pc-desc">A polished finance-focused web experience built with structured HTML, CSS, and JavaScript assets.</p><ul class="pc-features"><li>Custom visual interface</li><li>Responsive assets</li><li>Multi-section landing experience</li></ul></div>
-          <div class="pc-footer"><div class="pc-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div>
-        </div>
-        <div class="project-card reveal-up" data-category="web">
-          <div class="pc-header"><div class="pc-icon"><i class="fas fa-compass"></i></div><div class="pc-links"><a href="https://github.com/ThorajM/Landing-Page" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a></div></div>
-          <div class="pc-body"><div class="pc-category-tag">Landing Page</div><h3 class="pc-title">Explore Destination</h3><p class="pc-desc">A travel landing page demonstrating responsive layouts and carefully composed HTML/CSS design.</p><ul class="pc-features"><li>Responsive landing layout</li><li>Travel-focused visual sections</li><li>Custom CSS styling</li></ul></div>
-          <div class="pc-footer"><div class="pc-tech"><span>HTML</span><span>CSS</span></div></div>
-        </div>
+        <article class="project-card project-featured reveal-up" data-category="web">
+          <div class="project-preview">
+            <img src="./assets/projects/school-sphere.png" alt="SchoolSphere public landing page" />
+            <span class="project-preview-label">Full-stack school platform</span>
+          </div>
+          <div class="pc-header">
+            <div class="pc-icon pc-icon--green"><i class="fas fa-school"></i></div>
+            <div class="pc-links">
+              <a href="https://quiz-ripple.vercel.app" target="_blank" rel="noopener" title="Live website"><i class="fas fa-external-link-alt"></i></a>
+              <a href="https://github.com/ThorajM/QuizRipple" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-category-tag pc-tag--green">Full-Stack Platform</div>
+            <h3 class="pc-title">SchoolSphere</h3>
+            <p class="pc-desc">
+              A connected school workspace for administrators, teachers, students and parents,
+              covering academics, attendance, learning, assessments, certificates, transport and fee records.
+            </p>
+            <ul class="pc-features">
+              <li>Role-based school workspaces</li>
+              <li>Attendance, timetables and learning tools</li>
+              <li>Assessments, certificates and public verification</li>
+            </ul>
+          </div>
+          <div class="pc-footer">
+            <div class="pc-tech">
+              <span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>JWT</span>
+            </div>
+          </div>
+        </article>
+        <article class="project-card project-secondary reveal-up" data-category="ml">
+          <div class="pc-header">
+            <div class="pc-icon pc-icon--rose"><i class="fas fa-chart-line"></i></div>
+            <div class="pc-links">
+              <a href="https://github.com/ThorajM/online_shoppers_ml" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-category-tag pc-tag--rose">Machine Learning</div>
+            <h3 class="pc-title">ShopSense Purchase Prediction</h3>
+            <p class="pc-desc">
+              A Streamlit evaluation dashboard comparing five classifiers on the UCI Online Shoppers dataset
+              to predict whether a browsing session results in a purchase.
+            </p>
+            <ul class="pc-features">
+              <li>12,330 session records</li>
+              <li>Five models across six evaluation metrics</li>
+              <li>Interactive purchase-intent dashboard</li>
+            </ul>
+          </div>
+          <div class="pc-footer">
+            <div class="pc-tech">
+              <span>Python</span><span>Scikit-learn</span><span>Streamlit</span><span>Pandas</span>
+            </div>
+          </div>
+        </article>
 
       </div>
     </div>

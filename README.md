@@ -29,6 +29,8 @@ NewPortfolio/
 │   ├── images/
 │   │   ├── avatar.png         # Round avatar (nav, preloader, footer, favicon) — 320px
 │   │   └── profile.png        # Hero portrait — 1400px wide
+│   ├── projects/
+│   │   └── school-sphere.png  # Live SchoolSphere landing-page screenshot
 │   └── logos/
 │       ├── vit-ap.png         # Education — VIT-AP official logo
 │       ├── snowflake.svg      # Certification brand logos
@@ -113,6 +115,9 @@ Dark **ink** bands (statement, CTA card, footer) create rhythm. Colour accents a
 ---
 
 ## How to update content
+
+The Featured Work section is intentionally limited to two complete projects:
+**SchoolSphere** (full-stack platform) and **ShopSense Purchase Prediction** (machine learning).
 
 | Change | Where |
 |--------|-------|
