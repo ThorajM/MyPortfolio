@@ -109,7 +109,7 @@ Dark **ink** bands (statement, CTA card, footer) create rhythm. Colour accents a
 - **Section header:** `.section-label` (mono pill, `NN — Name`) + `.section-heading`
 - **Card:** add the class to the shared card list in `styles.css` §4 to inherit surface, border, shadow and hover
 - **Tag/pill:** add the class to the shared tag list in §4
-- **Icon tile:** `.service-icon`, `.pc-icon`, `.ci-icon`, `.company-logo`
+- **Icon tile:** `.service-icon`, `.ci-icon`, `.company-logo`
 - **Brand logo tile:** `.cert-icon-wrap` uses a white tile with `object-fit: contain` so official logos display in their original colours
 
 ---
@@ -118,6 +118,10 @@ Dark **ink** bands (statement, CTA card, footer) create rhythm. Colour accents a
 
 The Featured Work section is intentionally limited to two complete projects:
 **SchoolSphere** (full-stack platform) and **ShopSense Purchase Prediction** (machine learning).
+SchoolSphere is presented as an immersive, full-width live-product case study; its real screenshot opens the website.
+ShopSense uses a contrasting data-focused case-study panel,
+with verified dataset and model facts rather than a simulated product screenshot.
+Project reveals reuse the existing observer; staggered copy and hover details use transform and opacity only and respect reduced motion.
 
 | Change | Where |
 |--------|-------|

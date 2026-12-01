@@ -428,69 +428,85 @@
   <section class="section projects-section" id="projects">
     <div class="container">
       <div class="section-label reveal-up">05 — Projects</div>
-      <h2 class="section-heading reveal-up">Featured Work</h2>
+      <div class="projects-intro reveal-up">
+        <div>
+          <h2 class="section-heading">Featured<br />Work<span class="projects-heading-dot">.</span></h2>
+          <p>From connected experiences to applied machine learning, a selection of things I have built.</p>
+        </div>
+        <div class="projects-intro-index" aria-hidden="true"><span>Selected projects</span><strong>02</strong><span>Web / ML</span></div>
+      </div>
 
-      <div class="filter-bar reveal-up">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="web">Web</button>
-        <button class="filter-btn" data-filter="ml">Machine Learning</button>
+      <div class="filter-bar reveal-up" aria-label="Filter projects">
+        <span class="filter-label"><span class="filter-label-line" aria-hidden="true"></span> Select a case study</span>
+        <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
+        <button class="filter-btn" data-filter="ml" aria-pressed="false">Machine Learning</button>
       </div>
 
       <div class="projects-grid" id="projectsGrid">
-        <article class="project-card project-featured reveal-up" data-category="web">
-          <div class="project-preview">
-            <img src="./assets/projects/school-sphere.png" alt="SchoolSphere public landing page" />
-            <span class="project-preview-label">Full-stack school platform</span>
+        <article class="project-card reveal-up" data-category="web">
+          <div class="project-visual">
+            <div class="project-visual-top"><span>01 / Digital product</span><span>Live · Open source</span></div>
+            <a class="project-browser" href="https://quiz-ripple.vercel.app" target="_blank" rel="noopener" aria-label="Open the SchoolSphere live website">
+              <img src="./assets/projects/school-sphere.png" alt="SchoolSphere public landing page" loading="lazy" />
+              <span class="project-preview-hint">Open live experience <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+            </a>
+            <div class="project-visual-bottom"><span>SchoolSphere</span><span>Full-stack platform</span></div>
           </div>
-          <div class="pc-header">
-            <div class="pc-icon pc-icon--green"><i class="fas fa-school"></i></div>
-            <div class="pc-links">
-              <a href="https://quiz-ripple.vercel.app" target="_blank" rel="noopener" title="Live website"><i class="fas fa-external-link-alt"></i></a>
-              <a href="https://github.com/ThorajM/QuizRipple" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
-            </div>
-          </div>
-          <div class="pc-body">
-            <div class="pc-category-tag pc-tag--green">Full-Stack Platform</div>
-            <h3 class="pc-title">SchoolSphere</h3>
+          <div class="project-content">
+            <div class="project-kicker"><span class="pc-category-tag pc-tag--green">Full-Stack Platform</span><span>Case study 01</span></div>
+            <h3 class="pc-title"><span>School</span><span class="project-title-break">Sphere</span></h3>
             <p class="pc-desc">
               A connected school workspace for administrators, teachers, students and parents,
               covering academics, attendance, learning, assessments, certificates, transport and fee records.
             </p>
+            <div class="project-details-label">Inside the project</div>
             <ul class="pc-features">
               <li>Role-based school workspaces</li>
               <li>Attendance, timetables and learning tools</li>
               <li>Assessments, certificates and public verification</li>
             </ul>
-          </div>
-          <div class="pc-footer">
             <div class="pc-tech">
               <span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>JWT</span>
             </div>
-          </div>
-        </article>
-        <article class="project-card project-secondary reveal-up" data-category="ml">
-          <div class="pc-header">
-            <div class="pc-icon pc-icon--rose"><i class="fas fa-chart-line"></i></div>
-            <div class="pc-links">
-              <a href="https://github.com/ThorajM/online_shoppers_ml" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
+            <div class="project-actions">
+              <a class="project-link project-link--primary" href="https://quiz-ripple.vercel.app" target="_blank" rel="noopener">Visit website <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              <a class="project-link" href="https://github.com/ThorajM/QuizRipple" target="_blank" rel="noopener">View code <i class="fab fa-github" aria-hidden="true"></i></a>
             </div>
           </div>
-          <div class="pc-body">
-            <div class="pc-category-tag pc-tag--rose">Machine Learning</div>
+        </article>
+        <article class="project-card reveal-up" data-category="ml">
+          <div class="project-visual project-visual--ml">
+            <div class="project-visual-top"><span>02 / Applied intelligence</span><span>Research · Open source</span></div>
+            <div class="project-study">
+              <div class="project-study-label"><i class="fas fa-chart-line" aria-hidden="true"></i> Purchase intention</div>
+              <div class="project-study-title">Turning sessions<br />into insight.</div>
+              <div class="project-study-stats">
+                <div><strong>12,330</strong><span>Session records</span></div>
+                <div><strong>05</strong><span>Classifiers</span></div>
+                <div><strong>06</strong><span>Evaluation metrics</span></div>
+              </div>
+            </div>
+            <div class="project-visual-bottom"><span>ShopSense</span><span>UCI dataset</span></div>
+          </div>
+          <div class="project-content">
+            <div class="project-kicker"><span class="pc-category-tag pc-tag--rose">Machine Learning</span><span>Case study 02</span></div>
             <h3 class="pc-title">ShopSense Purchase Prediction</h3>
             <p class="pc-desc">
               A Streamlit evaluation dashboard comparing five classifiers on the UCI Online Shoppers dataset
               to predict whether a browsing session results in a purchase.
             </p>
+            <div class="project-details-label">Inside the project</div>
             <ul class="pc-features">
-              <li>12,330 session records</li>
-              <li>Five models across six evaluation metrics</li>
-              <li>Interactive purchase-intent dashboard</li>
+              <li>Compare models across six evaluation metrics</li>
+              <li>Explore confusion matrices and ROC curves</li>
+              <li>Evaluate sessions and export predictions</li>
             </ul>
-          </div>
-          <div class="pc-footer">
             <div class="pc-tech">
               <span>Python</span><span>Scikit-learn</span><span>Streamlit</span><span>Pandas</span>
+            </div>
+            <div class="project-actions">
+              <a class="project-link project-link--primary" href="https://github.com/ThorajM/online_shoppers_ml" target="_blank" rel="noopener">View code <i class="fab fa-github" aria-hidden="true"></i></a>
             </div>
           </div>
         </article>
