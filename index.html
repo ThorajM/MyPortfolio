@@ -13,11 +13,11 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=DM+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="icon" type="image/png" href="./assets/images/avatar.png">
-  <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="./src/styles.css">
+  <link rel="preload" as="image" href="./assets/images/thoraj-cutout.webp" fetchpriority="high">
 
   <script type="application/ld+json">
   {
@@ -34,35 +34,35 @@
 <body>
   <!-- Scroll progress -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-  <!-- Preloader -->
-  <div class="preloader" id="preloader">
-    <div class="preloader-inner">
-      <div class="preloader-avatar">
-        <img src="./assets/images/avatar.png" alt="Thoraj Mamidala" />
-      </div>
-      <div class="preloader-bar"><div class="preloader-fill"></div></div>
-    </div>
-  </div>
-
+  <a class="skip" href="#about">Skip introduction</a>
   <!-- Navbar -->
-  <nav class="navbar" id="navbar">
+  <nav class="navbar" id="navbar" aria-label="Primary">
     <div class="nav-inner">
       <a href="#home" class="nav-brand">
-        <span class="brand-avatar">
-          <img src="./assets/images/avatar.png" alt="Thoraj Mamidala" />
-        </span>
+        <svg class="monogram" viewBox="0 0 56 32" fill="currentColor" aria-hidden="true">
+          <path d="M0 2h24v7h-8v21H8V9H0z"/>
+          <path d="M26 2h7.5L41 14 48.5 2H56v28h-7V14l-8 12-8-12v16h-7z"/>
+        </svg>
         <span class="brand-name">Thoraj Mamidala</span>
       </a>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="#about" class="nav-link" data-label="About">About</a></li>
-        <li><a href="#services" class="nav-link" data-label="Services">Services</a></li>
-        <li><a href="#experience" class="nav-link" data-label="Experience">Experience</a></li>
-        <li><a href="#education" class="nav-link" data-label="Education">Education</a></li>
-        <li><a href="#projects" class="nav-link" data-label="Projects">Projects</a></li>
-        <li><a href="#skills" class="nav-link" data-label="Skills">Skills</a></li>
-        <li><a href="#certifications" class="nav-link" data-label="Certs">Certifications</a></li>
-        <li><a href="#contact" class="nav-link nav-contact-btn" data-label="Contact">Contact</a></li>
+        <li class="nav-overview">
+          <a href="#about" class="nav-link">About</a>
+          <details class="nav-directory">
+            <summary aria-label="More sections"><i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
+            <ul>
+              <li><a href="#services" class="nav-link">Services</a></li>
+              <li><a href="#education" class="nav-link">Education</a></li>
+              <li><a href="#certifications" class="nav-link">Certifications</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="./assets/documents/thoraj-mamidala-resume.pdf" class="nav-link" download aria-label="Download resume (PDF)">Resume <i class="fas fa-arrow-down" aria-hidden="true"></i></a></li>
+        <li><a href="#contact" class="nav-link nav-contact-btn" data-label="Contact">Contact <span aria-hidden="true">↗</span></a></li>
       </ul>
 
       <button class="nav-burger" id="navBurger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
@@ -72,9 +72,10 @@
   </nav>
 
   <!-- Mobile Menu -->
-  <div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile">
     <ul>
       <li><a href="#about" class="mobile-link">About</a></li>
+      <li><a href="./assets/documents/thoraj-mamidala-resume.pdf" class="mobile-link" download aria-label="Download resume (PDF)">Resume</a></li>
       <li><a href="#services" class="mobile-link">Services</a></li>
       <li><a href="#experience" class="mobile-link">Experience</a></li>
       <li><a href="#education" class="mobile-link">Education</a></li>
@@ -83,131 +84,173 @@
       <li><a href="#certifications" class="mobile-link">Certifications</a></li>
       <li><a href="#contact" class="mobile-link">Contact</a></li>
     </ul>
-  </div>
-
-  <!-- Hero Section -->
-  <section class="hero" id="home">
-    <div class="hero-bg" aria-hidden="true">
-      <span class="hero-stage-grid"></span>
-      <span class="hero-stage-glow hero-stage-glow--1"></span>
-      <span class="hero-stage-glow hero-stage-glow--2"></span>
-    </div>
-
-    <div class="hero-content">
-      <div class="hero-top reveal-up">
-        <span class="hero-eyebrow">/ Software Developer — Siemens Healthineers</span>
-        <span class="hero-available"><span class="badge-dot"></span> Available for opportunities</span>
-      </div>
-
-      <h1 class="hero-name reveal-up">
-        <span class="name-line">Thoraj</span>
-        <span class="name-line name-accent">Mamidala</span>
-      </h1>
-
-      <p class="hero-role-line reveal-up">
-        <span class="role-tag">Data Engineer</span>
-        <span class="role-sep"></span>
-        <span class="role-text">AI &amp; Pipeline Builder</span>
-      </p>
-
-      <p class="hero-desc reveal-up">
-        I build scalable data pipelines, cloud warehouses, and intelligent AI systems —
-        turning raw, messy data into decisions teams rely on.
-      </p>
-
-      <div class="hero-cta-row reveal-up">
-        <div class="hero-actions">
-          <a href="#contact" class="btn-primary">
-            <span>Get in touch</span>
-            <i class="fas fa-arrow-right"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/thorajmamidala/" class="btn-secondary" target="_blank" rel="noopener">
-            <i class="fab fa-linkedin-in"></i>
-            <span>View LinkedIn</span>
-          </a>
-        </div>
-
-        <div class="hero-socials">
-          <a href="https://github.com/ThorajM" target="_blank" rel="noopener" aria-label="GitHub">
-            <i class="fab fa-github"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/thorajmamidala/" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <i class="fab fa-linkedin"></i>
-          </a>
-          <a href="mailto:thoraj2004@gmail.com" aria-label="Email">
-            <i class="fas fa-envelope"></i>
-          </a>
-        </div>
-      </div>
-
-      <div class="hero-metrics reveal-up">
-        <div class="hstat">
-          <span class="hstat-num">1+</span>
-          <span class="hstat-label">Year at Siemens<br>Healthineers</span>
-        </div>
-        <div class="hstat">
-          <span class="hstat-num">16</span>
-          <span class="hstat-label">Public GitHub<br>repositories</span>
-        </div>
-        <div class="hstat">
-          <span class="hstat-num">7</span>
-          <span class="hstat-label">Professional<br>certifications</span>
-        </div>
-        <div class="hstat">
-          <span class="hstat-num">3</span>
-          <span class="hstat-label">Cloud data<br>platforms</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-profile reveal-right">
-      <div class="profile-deco" aria-hidden="true">
-        <span class="deco-dots"></span>
-        <span class="deco-ring"></span>
-        <span class="deco-blob"></span>
-      </div>
-      <div class="profile-frame">
-        <div class="profile-frame-inner">
-          <img src="./assets/images/profile.png" alt="Thoraj Mamidala" class="profile-img" />
-        </div>
-      </div>
-    </div>
-
-    <a href="#about" class="hero-scroll" aria-label="Scroll down">
-      <span class="scroll-label">Who's curious? Scroll</span>
-      <span class="scroll-line"></span>
-    </a>
-  </section>
-
-  <!-- Marquee Strip -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span class="marquee-item">Data Engineering <i class="fas fa-asterisk"></i> AI Systems <i class="fas fa-asterisk"></i> ETL Pipelines <i class="fas fa-asterisk"></i> Cloud <i class="fas fa-asterisk"></i> RAG / LLMs <i class="fas fa-asterisk"></i></span>
-      <span class="marquee-item">Data Engineering <i class="fas fa-asterisk"></i> AI Systems <i class="fas fa-asterisk"></i> ETL Pipelines <i class="fas fa-asterisk"></i> Cloud <i class="fas fa-asterisk"></i> RAG / LLMs <i class="fas fa-asterisk"></i></span>
+    <div class="menu-footer">
+      <a href="mailto:thoraj2004@gmail.com">Email ↗</a>
+      <a href="https://github.com/ThorajM" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/thorajmamidala/" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
   </div>
 
-  <!-- About Section -->
-  <section class="section about-section" id="about">
-    <div class="container">
-      <div class="section-label reveal-up">01 — About</div>
-      <h2 class="section-heading reveal-up">Who I Am</h2>
+  <main>
+  <div class="opening" id="home">
+    <div class="stage">
+      <svg class="stream-wide" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="paper" aria-hidden="true">
+        <div class="hero-stage-grid">
+          <span class="grid-signal"></span><span class="grid-signal"></span><span class="grid-signal"></span>
+        </div>
+        <div class="spotlight"></div>
+        <svg class="paper-edge" overflow="visible"><path/></svg>
+      </div>
+      <div class="backtype" aria-hidden="true">Mamidala</div>
+      <section class="hero" aria-label="Introduction">
+        <div class="hero-content">
+          <div class="hero-top">
+            <span class="hero-eyebrow">Software Developer at Siemens Healthineers</span>
+          </div>
 
-      <div class="about-grid">
-        <div class="about-text reveal-up">
+          <h1 class="hero-name">
+            <span class="name-line"><span>Thoraj</span></span>
+            <span class="name-line name-accent"><span>Mamidala</span></span>
+          </h1>
+
+          <p class="hero-role-line">Data Engineer &amp; AI Systems Builder</p>
+
+          <p class="hero-desc">
+            I build reliable data pipelines, cloud platforms and AI-powered systems that turn complex data into answers teams can use.
+          </p>
+
+          <div class="hero-cta-row">
+            <div class="hero-actions">
+              <a href="#projects" class="btn-primary">
+                <span>View projects</span>
+                <i class="fas fa-arrow-down" aria-hidden="true"></i>
+              </a>
+              <a href="#contact" class="btn-secondary">
+                <span>Get in touch</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div class="hero-socials">
+              <a href="https://github.com/ThorajM" target="_blank" rel="noopener" aria-label="GitHub">
+                <i class="fab fa-github"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/thorajmamidala/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <i class="fab fa-linkedin"></i>
+              </a>
+              <a href="mailto:thoraj2004@gmail.com" aria-label="Email">
+                <i class="fas fa-envelope"></i>
+              </a>
+            </div>
+          </div>
+          <div class="hero-presence">
+            <span class="hero-available"><span class="badge-dot"></span> Available for opportunities</span>
+            <span class="location">Bengaluru, IN <time id="localTime"></time></span>
+          </div>
+        </div>
+        <figure class="hero-profile">
+          <div class="profile-frame">
+            <div class="portrait-art" aria-hidden="true">
+              <svg class="portrait-mark" viewBox="0 0 56 32">
+                <path d="M0 2h24v7h-8v21H8V9H0z M26 2h7.5L41 14 48.5 2H56v28h-7V14l-8 12-8-12v16h-7z"/>
+              </svg>
+              <svg class="portrait-orbits" viewBox="0 0 560 620">
+                <defs><path id="orbit-label" d="M22 293 A258 258 0 0 1 280 35"/></defs>
+                <text><textPath href="#orbit-label" startOffset="6%">HUMAN BY NATURE. DRIVEN BY DATA.</textPath></text>
+                <path class="orbit" pathLength="1" d="M143 497 A246 246 0 0 1 435 102"/>
+                <path class="orbit" pathLength="1" d="M535 211 A268 268 0 0 1 102 494"/>
+                <path class="orbit-ticks" d="M25 293h18m-9 -9v18 M517 386h16m-8 -8v16"/>
+                <circle cx="115" cy="111" r="3.5"/>
+              </svg>
+            </div>
+            <div class="photo" id="portrait">
+              <div class="portrait-depth">
+                <img class="subject" src="./assets/images/thoraj-cutout.webp" width="524" height="716"
+                     fetchpriority="high" draggable="false" alt="Thoraj Mamidala in a black blazer, standing with arms crossed">
+                <canvas class="portrait-particles" aria-hidden="true"></canvas>
+              </div>
+            </div>
+          </div>
+          <figcaption hidden>
+            <div class="portrait-modes" role="group" aria-label="Portrait view">
+              <button type="button" aria-controls="portrait" aria-pressed="true" data-mode="human"><span aria-hidden="true">01</span> Human</button>
+              <button type="button" aria-controls="portrait" aria-pressed="false" data-mode="data"><span aria-hidden="true">02</span> Data</button>
+              <button type="button" aria-controls="portrait" aria-pressed="false" data-mode="scan" aria-describedby="scan-help"><span aria-hidden="true">03</span> Scan</button>
+            </div>
+            <span id="scan-help">Tap the portrait or use the arrow keys with Scan selected to move the lens.</span>
+          </figcaption>
+        </figure>
+        <div class="hero-bottom">
+          <div class="hero-metrics">
+            <a class="hstat" href="#experience">
+              <span class="hstat-num">1+</span>
+              <span class="hstat-label">Years of<br>experience</span>
+            </a>
+            <a class="hstat" href="https://github.com/ThorajM?tab=repositories" target="_blank" rel="noopener">
+              <span class="hstat-num">16</span>
+              <span class="hstat-label">Public<br>repositories</span>
+            </a>
+            <a class="hstat" href="#certifications">
+              <span class="hstat-num">7</span>
+              <span class="hstat-label">Certifications</span>
+            </a>
+            <a class="hstat" href="#skills">
+              <span class="hstat-num">3</span>
+              <span class="hstat-label">Cloud<br>platforms</span>
+            </a>
+          </div>
+          <a href="#about" class="hero-scroll">
+            <span class="scroll-label">Scroll to explore</span>
+            <span class="scroll-line" aria-hidden="true">
+              <svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="22" pathLength="1"/></svg>
+              <i class="fas fa-arrow-down"></i>
+            </span>
+          </a>
+        </div>
+      </section>
+      <canvas class="sequence" aria-hidden="true"></canvas>
+      <svg class="grip" aria-hidden="true">
+        <defs>
+          <mask id="finger-gaps" maskUnits="userSpaceOnUse" x="0" y="-1500" width="100%" height="3000">
+            <rect width="100%" y="-1500" height="3000" fill="white"/>
+            <circle/><circle/>
+          </mask>
+        </defs>
+        <path mask="url(#finger-gaps)"/>
+      </svg>
+      <div class="about-intro container">
+        <div class="about-copy">
+          <div class="section-label">01 — About</div>
+          <h2 class="section-heading" id="about-title"><span>Behind the data.<br>Beyond the code.</span></h2>
           <p class="about-lead">
             I'm a <strong>Software Developer</strong> at <strong>Siemens Healthineers</strong>, working across
-            data engineering, ETL, cloud platforms, and enterprise application development.
+            <strong>data engineering</strong>, ETL, <strong>cloud platforms</strong>, and enterprise application development.
           </p>
+          <a class="about-link" href="https://www.linkedin.com/in/thorajmamidala/" target="_blank" rel="noopener">
+            View LinkedIn <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="portrait-landing" aria-hidden="true">
+          <img class="subject" src="./assets/images/thoraj-cutout.webp" width="524" height="716" alt="">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="about-section" id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
           <p>
-            My focus is designing and optimizing data pipelines with <strong>C#</strong>, <strong>.NET</strong>,
+            My focus is designing and optimizing <strong>data pipelines</strong> with <strong>C#</strong>, <strong>.NET</strong>,
             <strong>Snowflake</strong>, and <strong>SQL Server</strong> — spanning ETL workflows, cloud data
             warehousing, and query performance tuning for enterprise-scale healthcare applications.
           </p>
           <p>
             I also engineer intelligent systems: a <strong>RAG-based assistant</strong> on LLMs and vector
             databases, and <strong>automation frameworks with Playwright</strong> that remove manual toil. I love
-            sitting where data engineering, AI, and backend development meet — and shipping things that scale.
+            sitting where data engineering, <strong>AI</strong>, and backend development meet — and shipping things that scale.
           </p>
           <div class="about-highlights">
             <div class="highlight-item">
@@ -229,27 +272,43 @@
           </div>
         </div>
 
-        <div class="about-stats reveal-right">
+        <div class="about-stats reveal-up">
           <div class="stat-card">
-            <div class="stat-num" data-target="16" data-decimal="0">0</div>
+            <div class="stat-num" data-target="16">16</div>
             <div class="stat-name">Public GitHub Repositories</div>
           </div>
           <div class="stat-card">
-            <div class="stat-num" data-target="7" data-decimal="0">0</div>
+            <div class="stat-num" data-target="7">7</div>
             <div class="stat-name">Professional Certifications</div>
           </div>
           <div class="stat-card">
-            <div class="stat-num" data-target="1" data-decimal="0">0</div>
+            <div class="stat-num" data-target="1">1</div>
             <div class="stat-name">Enterprise Technology Role</div>
           </div>
           <div class="stat-card">
-            <div class="stat-num" data-target="3" data-decimal="0">0</div>
+            <div class="stat-num" data-target="3">3</div>
             <div class="stat-name">Core Cloud Platforms</div>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Marquee Strip -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item">Data Engineering <i class="fas fa-asterisk"></i> AI Systems <i class="fas fa-asterisk"></i> ETL Pipelines <i class="fas fa-asterisk"></i> Cloud <i class="fas fa-asterisk"></i> RAG / LLMs <i class="fas fa-asterisk"></i></span>
+      <span class="marquee-item">Data Engineering <i class="fas fa-asterisk"></i> AI Systems <i class="fas fa-asterisk"></i> ETL Pipelines <i class="fas fa-asterisk"></i> Cloud <i class="fas fa-asterisk"></i> RAG / LLMs <i class="fas fa-asterisk"></i></span>
+    </div>
+  </div>
+
+  <div class="pipeline" aria-hidden="true">
+    <svg width="18" height="100%" overflow="visible">
+      <path class="rail"/>
+      <path class="flow" pathLength="1"/>
+      <circle r="3"/>
+    </svg>
+  </div>
 
   <!-- Statement Section -->
   <section class="statement-section" id="statement">
@@ -272,45 +331,85 @@
       <h2 class="section-heading reveal-up">Services & Capabilities</h2>
 
       <div class="services-grid">
-        <div class="service-card reveal-up">
-          <div class="service-index">01</div>
-          <div class="service-icon"><i class="fas fa-diagram-project"></i></div>
-          <h3 class="service-title">Data Pipeline Engineering</h3>
-          <p class="service-desc">Designing and operating reliable ETL / ELT pipelines that move and transform data at scale — from ingestion to production warehouse.</p>
-          <div class="service-tags">
-            <span>ETL / ELT</span><span>Orchestration</span><span>Batch & Stream</span>
+        <article class="service-card reveal-up">
+          <h3 class="service-title">
+            <button type="button" aria-expanded="true" aria-controls="service-01">
+              <span class="service-index">01</span>
+              <svg class="service-mark" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M3 10H14C27 10 24 32 37 32H61M3 32H37M3 54H14C27 54 24 32 37 32M51 22L61 32 51 42"/>
+                <circle cx="5" cy="10" r="3"/><circle cx="5" cy="32" r="3"/><circle cx="5" cy="54" r="3"/>
+              </svg>
+              Data Pipeline Engineering
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </button>
+          </h3>
+          <div class="service-detail" id="service-01">
+            <p class="service-desc">Designing and operating reliable ETL / ELT pipelines that move and transform data at scale — from ingestion to production warehouse.</p>
+            <div class="service-tags">
+              <span>ETL / ELT</span><span>Orchestration</span><span>Batch & Stream</span>
+            </div>
           </div>
-        </div>
+        </article>
 
-        <div class="service-card reveal-up">
-          <div class="service-index">02</div>
-          <div class="service-icon"><i class="fas fa-warehouse"></i></div>
-          <h3 class="service-title">Cloud Data Warehousing</h3>
-          <p class="service-desc">Modeling and tuning cloud warehouses for fast, cost-efficient analytics — with performance-aware schemas and query optimization.</p>
-          <div class="service-tags">
-            <span>Snowflake</span><span>SQL Server</span><span>Modeling</span>
+        <article class="service-card reveal-up">
+          <h3 class="service-title">
+            <button type="button" aria-expanded="true" aria-controls="service-02">
+              <span class="service-index">02</span>
+              <svg class="service-mark" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 3L61 18 32 33 3 18ZM3 32L32 47 61 32M3 46L32 61 61 46"/>
+                <circle cx="32" cy="18" r="3"/>
+              </svg>
+              Cloud Data Warehousing
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </button>
+          </h3>
+          <div class="service-detail" id="service-02">
+            <p class="service-desc">Modeling and tuning cloud warehouses for fast, cost-efficient analytics — with performance-aware schemas and query optimization.</p>
+            <div class="service-tags">
+              <span>Snowflake</span><span>SQL Server</span><span>Modeling</span>
+            </div>
           </div>
-        </div>
+        </article>
 
-        <div class="service-card reveal-up">
-          <div class="service-index">03</div>
-          <div class="service-icon"><i class="fas fa-robot"></i></div>
-          <h3 class="service-title">AI & RAG Systems</h3>
-          <p class="service-desc">Building intelligent assistants on LLMs and vector databases — retrieval pipelines that turn unstructured data into reliable answers.</p>
-          <div class="service-tags">
-            <span>LLMs</span><span>Vector DBs</span><span>RAG</span>
+        <article class="service-card reveal-up">
+          <h3 class="service-title">
+            <button type="button" aria-expanded="true" aria-controls="service-03">
+              <span class="service-index">03</span>
+              <svg class="service-mark" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 5L56 18V46L32 59 8 46V18ZM8 18L56 46M8 46L56 18M32 5V59"/>
+                <circle cx="32" cy="32" r="5"/><circle cx="32" cy="5" r="3"/><circle cx="56" cy="18" r="3"/><circle cx="56" cy="46" r="3"/><circle cx="32" cy="59" r="3"/><circle cx="8" cy="46" r="3"/><circle cx="8" cy="18" r="3"/>
+              </svg>
+              AI & RAG Systems
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </button>
+          </h3>
+          <div class="service-detail" id="service-03">
+            <p class="service-desc">Building intelligent assistants on LLMs and vector databases — retrieval pipelines that turn unstructured data into reliable answers.</p>
+            <div class="service-tags">
+              <span>LLMs</span><span>Vector DBs</span><span>RAG</span>
+            </div>
           </div>
-        </div>
+        </article>
 
-        <div class="service-card reveal-up">
-          <div class="service-index">04</div>
-          <div class="service-icon"><i class="fas fa-gears"></i></div>
-          <h3 class="service-title">Backend & Automation</h3>
-          <p class="service-desc">Engineering backend services and automation frameworks that remove manual toil and keep data workflows running hands-free.</p>
-          <div class="service-tags">
-            <span>C# / .NET</span><span>APIs</span><span>Playwright</span>
+        <article class="service-card reveal-up">
+          <h3 class="service-title">
+            <button type="button" aria-expanded="true" aria-controls="service-04">
+              <span class="service-index">04</span>
+              <svg class="service-mark" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M15 19L3 32 15 45M49 19L61 32 49 45M40 7L24 57"/>
+                <circle cx="40" cy="7" r="3"/><circle cx="24" cy="57" r="3"/>
+              </svg>
+              Backend & Automation
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </button>
+          </h3>
+          <div class="service-detail" id="service-04">
+            <p class="service-desc">Engineering backend services and automation frameworks that remove manual toil and keep data workflows running hands-free.</p>
+            <div class="service-tags">
+              <span>C# / .NET</span><span>APIs</span><span>Playwright</span>
+            </div>
           </div>
-        </div>
+        </article>
       </div>
     </div>
   </section>
@@ -320,14 +419,14 @@
     <div class="container">
       <div class="section-label reveal-up">03 — Experience</div>
       <h2 class="section-heading reveal-up">Professional Journey</h2>
-      <div class="experience-card reveal-up">
-        <div class="experience-company">
+      <div class="experience-card">
+        <div class="experience-company reveal-up">
           <div class="company-logo" aria-label="Siemens Healthineers">
             <span>SH</span>
           </div>
           <div class="company-heading">
             <h3>Siemens Healthineers</h3>
-            <p>Full-time · <span id="siemensDuration" data-start="2025-09">Calculating</span></p>
+            <p>Full-time · <span id="siemensDuration" data-start="2025-09">Since Sep 2025</span></p>
             <p>Bengaluru, Karnataka, India</p>
           </div>
         </div>
@@ -335,11 +434,11 @@
         <div class="role-list">
           <article class="role-item role-current">
             <span class="role-marker" aria-hidden="true"></span>
-            <div class="role-main">
+            <div class="role-main reveal-up">
               <div class="role-header">
                 <div>
                   <h4>Graduate Engineer Trainee</h4>
-                  <p>Aug 2026 – Present · <span class="dynamic-duration" data-start="2026-08"></span></p>
+                  <p>Aug 2026 – Present<span class="dynamic-duration" data-start="2026-08"></span></p>
                 </div>
                 <span class="role-status">Present</span>
               </div>
@@ -351,11 +450,11 @@
 
           <article class="role-item">
             <span class="role-marker" aria-hidden="true"></span>
-            <div class="role-main">
+            <div class="role-main reveal-up">
               <div class="role-header">
                 <div>
                   <h4>Technical Intern</h4>
-                  <p>Sep 2025 – Jul 2026 · <span class="dynamic-duration" data-start="2025-09" data-end="2026-07"></span></p>
+                  <p>Sep 2025 – Jul 2026<span class="dynamic-duration" data-start="2025-09" data-end="2026-07"></span></p>
                 </div>
               </div>
               <p class="role-mode">On-site</p>
@@ -380,12 +479,12 @@
       <h2 class="section-heading reveal-up">Education</h2>
       <div class="education-card reveal-up">
         <div class="education-logo" aria-label="Vellore Institute of Technology - Andhra Pradesh">
-          <img src="./assets/logos/vit-ap.png" alt="VIT-AP" />
+          <img loading="lazy" src="./assets/logos/vit-ap.png" alt="VIT-AP" />
         </div>
         <div class="education-main">
           <h3>Vellore Institute of Technology</h3>
           <p class="education-degree">Bachelor of Technology — Computer Science</p>
-          <p class="education-dates">October 2022 – June 2026</p>
+          <p class="education-dates">October <time datetime="2022-10">2022</time> – June <time datetime="2026-06">2026</time></p>
         </div>
       </div>
     </div>
@@ -400,7 +499,7 @@
           <span class="cta-card-glow"></span>
         </div>
         <div class="cta-card-grid-layout">
-          <div class="cta-card-lead">
+          <div>
             <span class="cta-card-badge">
               <span class="cta-card-badge-dot"></span> Open to opportunities
             </span>
@@ -411,7 +510,7 @@
               Got an idea, a role, or a problem worth solving? Let's turn it into something real.
             </p>
             <a href="#contact" class="cta-card-btn">
-              <span class="cta-card-btn-label">Start a conversation</span>
+              <span>Start a conversation</span>
               <span class="cta-card-btn-icon"><i class="fas fa-arrow-right"></i></span>
             </a>
             <a href="mailto:thoraj2004@gmail.com" class="cta-card-mail">
@@ -431,12 +530,12 @@
       <div class="projects-intro reveal-up">
         <div>
           <h2 class="section-heading">Featured<br />Work<span class="projects-heading-dot">.</span></h2>
-          <p>From connected experiences to applied machine learning, a selection of things I have built.</p>
+          <p>Explore four school workspaces or compare five models that predict whether a shopper will make a purchase.</p>
         </div>
         <div class="projects-intro-index" aria-hidden="true"><span>Selected projects</span><strong>02</strong><span>Web / ML</span></div>
       </div>
 
-      <div class="filter-bar reveal-up" aria-label="Filter projects">
+      <div class="filter-bar reveal-up" role="group" aria-label="Filter projects">
         <span class="filter-label"><span class="filter-label-line" aria-hidden="true"></span> Select a case study</span>
         <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
         <button class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
@@ -444,18 +543,35 @@
       </div>
 
       <div class="projects-grid" id="projectsGrid">
-        <article class="project-card reveal-up" data-category="web">
+        <article class="project-card" data-category="web">
           <div class="project-visual">
             <div class="project-visual-top"><span>01 / Digital product</span><span>Live · Open source</span></div>
             <a class="project-browser" href="https://quiz-ripple.vercel.app" target="_blank" rel="noopener" aria-label="Open the SchoolSphere live website">
-              <img src="./assets/projects/school-sphere.png" alt="SchoolSphere public landing page" loading="lazy" />
+              <picture>
+                <source type="image/webp" srcset="./assets/projects/school-sphere.webp">
+                <img src="./assets/projects/school-sphere.png" width="1400" height="875" alt="SchoolSphere public landing page" loading="lazy" />
+              </picture>
               <span class="project-preview-hint">Open live experience <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
             </a>
-            <div class="project-visual-bottom"><span>SchoolSphere</span><span>Full-stack platform</span></div>
+            <div class="workspaces">
+              <div class="project-visual-bottom"><span>SchoolSphere</span><span>Explore by role</span></div>
+              <div class="project-options" role="group" aria-label="SchoolSphere workspaces">
+                <button type="button" aria-pressed="true" aria-controls="workspace-admin">Admin</button>
+                <button type="button" aria-pressed="false" aria-controls="workspace-teacher">Teacher</button>
+                <button type="button" aria-pressed="false" aria-controls="workspace-student">Student</button>
+                <button type="button" aria-pressed="false" aria-controls="workspace-parent">Parent</button>
+              </div>
+              <div class="role-preview" aria-live="polite">
+                <p id="workspace-admin">Administrators approve enrolments, assign staff permissions and publish the school calendar.</p>
+                <p id="workspace-teacher">Teachers record attendance, import exam questions and give feedback on assignments.</p>
+                <p id="workspace-student">Students check their timetable, resume assessments and see grades as teachers release them.</p>
+                <p id="workspace-parent">Parents switch between their children’s records to check attendance, print reports and review fees.</p>
+              </div>
+            </div>
           </div>
           <div class="project-content">
             <div class="project-kicker"><span class="pc-category-tag pc-tag--green">Full-Stack Platform</span><span>Case study 01</span></div>
-            <h3 class="pc-title"><span>School</span><span class="project-title-break">Sphere</span></h3>
+            <h3 class="pc-title">School<wbr>Sphere</h3>
             <p class="pc-desc">
               A connected school workspace for administrators, teachers, students and parents,
               covering academics, attendance, learning, assessments, certificates, transport and fee records.
@@ -475,19 +591,48 @@
             </div>
           </div>
         </article>
-        <article class="project-card reveal-up" data-category="ml">
+        <article class="project-card" data-category="ml">
           <div class="project-visual project-visual--ml">
             <div class="project-visual-top"><span>02 / Applied intelligence</span><span>Research · Open source</span></div>
             <div class="project-study">
               <div class="project-study-label"><i class="fas fa-chart-line" aria-hidden="true"></i> Purchase intention</div>
-              <div class="project-study-title">Turning sessions<br />into insight.</div>
+              <div class="project-study-title">Turning sessions into insight.</div>
               <div class="project-study-stats">
                 <div><strong>12,330</strong><span>Session records</span></div>
                 <div><strong>05</strong><span>Classifiers</span></div>
                 <div><strong>06</strong><span>Evaluation metrics</span></div>
               </div>
+              <div class="benchmark">
+                <div class="project-options" role="group" aria-label="Compare models by metric"></div>
+                <div class="score-table" role="region" tabindex="0" aria-label="Model comparison table">
+                  <table aria-label="ShopSense held-out test scores">
+                    <thead>
+                      <tr>
+                        <th scope="col">Model</th>
+                        <th scope="col" data-note="KNN classified 87.23% of sessions correctly, but detected only 24.61% of actual purchases.">Accuracy</th>
+                        <th scope="col" data-note="The decision tree was best at ranking purchase sessions above non-purchases across classification thresholds.">AUC</th>
+                        <th scope="col" data-note="When KNN predicted a purchase, it was right 77.69% of the time. It missed many buyers.">Precision</th>
+                        <th scope="col" data-note="Gaussian naive Bayes caught 95.03% of purchases. Its low precision meant many false alarms.">Recall</th>
+                        <th scope="col" data-note="The support vector machine had the highest F1 score, balancing precision and recall.">F1</th>
+                        <th scope="col" data-note="The support vector machine led on Matthews correlation, which accounts for both correct and incorrect predictions in each class.">MCC</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">Logistic regression</th><td>0.8451</td><td>0.8949</td><td>0.5000</td><td>0.7382</td><td>0.5962</td><td>0.5194</td></tr>
+                      <tr><th scope="row">Decision tree</th><td>0.8337</td><td>0.9231</td><td>0.4795</td><td>0.8560</td><td>0.6147</td><td>0.5546</td></tr>
+                      <tr><th scope="row">KNN</th><td>0.8723</td><td>0.8329</td><td>0.7769</td><td>0.2461</td><td>0.3738</td><td>0.3905</td></tr>
+                      <tr><th scope="row">Gaussian naive Bayes</th><td>0.3094</td><td>0.7626</td><td>0.1773</td><td>0.9503</td><td>0.2989</td><td>0.1370</td></tr>
+                      <tr><th scope="row">Support vector machine</th><td>0.8682</td><td>0.9017</td><td>0.5562</td><td>0.7382</td><td>0.6344</td><td>0.5643</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="metric-note" aria-live="polite">Each row reports one model’s scores on the same held-out test set. Scroll across the table to compare all six metrics.</p>
+              </div>
             </div>
-            <div class="project-visual-bottom"><span>ShopSense</span><span>UCI dataset</span></div>
+            <div class="project-visual-bottom">
+              <span>UCI dataset</span>
+              <a href="https://github.com/ThorajM/online_shoppers_ml#4-models-used-and-evaluation-metrics" target="_blank" rel="noopener">Held-out test results ↗</a>
+            </div>
           </div>
           <div class="project-content">
             <div class="project-kicker"><span class="pc-category-tag pc-tag--rose">Machine Learning</span><span>Case study 02</span></div>
@@ -521,89 +666,66 @@
       <div class="section-label reveal-up">06 — Skills</div>
       <h2 class="section-heading reveal-up">Technical Expertise</h2>
 
-      <div class="skills-layout">
-        <div class="skills-bars reveal-up">
-          <h3 class="skills-group-title">Core Proficiencies</h3>
-          <div class="skill-bars-list">
-            <div class="skill-row">
-              <div class="skill-info">
-                <span class="skill-name">C# / .NET</span>
-                <span class="skill-pct">85%</span>
-              </div>
-              <div class="skill-track"><div class="skill-fill" data-width="85"></div></div>
-            </div>
-            <div class="skill-row">
-              <div class="skill-info">
-                <span class="skill-name">SQL / SQL Server</span>
-                <span class="skill-pct">88%</span>
-              </div>
-              <div class="skill-track"><div class="skill-fill" data-width="88"></div></div>
-            </div>
-            <div class="skill-row">
-              <div class="skill-info">
-                <span class="skill-name">Snowflake</span>
-                <span class="skill-pct">82%</span>
-              </div>
-              <div class="skill-track"><div class="skill-fill" data-width="82"></div></div>
-            </div>
-            <div class="skill-row">
-              <div class="skill-info">
-                <span class="skill-name">ETL Pipelines</span>
-                <span class="skill-pct">80%</span>
-              </div>
-              <div class="skill-track"><div class="skill-fill" data-width="80"></div></div>
-            </div>
-            <div class="skill-row">
-              <div class="skill-info">
-                <span class="skill-name">RAG / LLMs / Vector DB</span>
-                <span class="skill-pct">75%</span>
-              </div>
-              <div class="skill-track"><div class="skill-fill" data-width="75"></div></div>
-            </div>
-            <div class="skill-row">
-              <div class="skill-info">
-                <span class="skill-name">Playwright Automation</span>
-                <span class="skill-pct">78%</span>
-              </div>
-              <div class="skill-track"><div class="skill-fill" data-width="78"></div></div>
-            </div>
-            <div class="skill-row">
-              <div class="skill-info">
-                <span class="skill-name">Python</span>
-                <span class="skill-pct">75%</span>
-              </div>
-              <div class="skill-track"><div class="skill-fill" data-width="75"></div></div>
-            </div>
-            <div class="skill-row">
-              <div class="skill-info">
-                <span class="skill-name">Machine Learning</span>
-                <span class="skill-pct">70%</span>
-              </div>
-              <div class="skill-track"><div class="skill-fill" data-width="70"></div></div>
-            </div>
-            <div class="skill-row">
-              <div class="skill-info">
-                <span class="skill-name">Cloud (AWS)</span>
-                <span class="skill-pct">70%</span>
-              </div>
-              <div class="skill-track"><div class="skill-fill" data-width="70"></div></div>
-            </div>
+      <div class="skill-map" role="group" aria-label="Technologies">
+        <svg class="connections" aria-hidden="true"></svg>
+        <div class="skill-group">
+          <h3 class="skills-group-title">Programming languages</h3>
+          <div class="tech-tags">
+            <button type="button" aria-pressed="false">C# / .NET <span class="skill-pct">85%</span></button>
+            <button type="button" aria-pressed="false">Python <span class="skill-pct">75%</span></button>
+            <button type="button" aria-pressed="false">Java</button>
+            <button type="button" aria-pressed="false">OOP</button>
+            <button type="button" aria-pressed="false">Data Structures</button>
+            <button type="button" aria-pressed="false">React.js</button>
           </div>
         </div>
-
-        <div class="skills-right">
-          <div class="tech-cloud reveal-up">
-            <h3 class="skills-group-title">Technologies</h3>
-            <div class="tech-tags">
-              <span>Data Modeling</span><span>Query Optimization</span><span>Database Design</span>
-              <span>Vector Databases</span><span>Semantic Search</span><span>Azure Data Factory</span>
-              <span>Automation Frameworks</span><span>Git & GitHub</span><span>OOP</span>
-              <span>Data Structures</span><span>React.js</span><span>Arduino / IoT</span>
-              <span>Snowflake Warehousing</span><span>ETL Workflows</span><span>Java</span>
-            </div>
+        <div class="skill-group">
+          <h3 class="skills-group-title">Data engineering</h3>
+          <div class="tech-tags">
+            <button type="button" aria-pressed="false">ETL Pipelines <span class="skill-pct">80%</span></button>
+            <button type="button" aria-pressed="false">Data Modeling</button>
+            <button type="button" aria-pressed="false">ETL Workflows</button>
           </div>
-
-          <div class="languages-block reveal-up">
+        </div>
+        <div class="skill-group">
+          <h3 class="skills-group-title">Databases</h3>
+          <div class="tech-tags">
+            <button type="button" aria-pressed="false">SQL / SQL Server <span class="skill-pct">88%</span></button>
+            <button type="button" aria-pressed="false">Database Design</button>
+            <button type="button" aria-pressed="false">Query Optimization</button>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3 class="skills-group-title">Cloud platforms</h3>
+          <div class="tech-tags">
+            <button type="button" aria-pressed="false">Cloud (AWS) <span class="skill-pct">70%</span></button>
+            <button type="button" aria-pressed="false">Azure Data Factory</button>
+            <button type="button" aria-pressed="false">Snowflake <span class="skill-pct">82%</span></button>
+            <button type="button" aria-pressed="false">Snowflake Warehousing</button>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3 class="skills-group-title">AI & machine learning</h3>
+          <div class="tech-tags">
+            <button type="button" aria-pressed="false">RAG / LLMs / Vector DB <span class="skill-pct">75%</span></button>
+            <button type="button" aria-pressed="false">Machine Learning <span class="skill-pct">70%</span></button>
+            <button type="button" aria-pressed="false">Vector Databases</button>
+            <button type="button" aria-pressed="false">Semantic Search</button>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3 class="skills-group-title">DevOps & tools</h3>
+          <div class="tech-tags">
+            <button type="button" aria-pressed="false">Playwright Automation <span class="skill-pct">78%</span></button>
+            <button type="button" aria-pressed="false">Automation Frameworks</button>
+            <button type="button" aria-pressed="false">Git & GitHub</button>
+            <button type="button" aria-pressed="false">Arduino / IoT</button>
+          </div>
+        </div>
+      </div>
+      <p class="skill-readout" aria-live="polite">Core proficiencies are shown as percentages. Select a technology to see its connections.</p>
+      <div class="skills-layout">
+          <div class="reveal-up">
             <h3 class="skills-group-title">Languages Spoken</h3>
             <div class="lang-list">
               <div class="lang-item">
@@ -624,7 +746,7 @@
             </div>
           </div>
 
-          <div class="soft-skills-block reveal-up">
+          <div class="reveal-up">
             <h3 class="skills-group-title">Soft Skills</h3>
             <div class="soft-grid">
               <div class="soft-item"><i class="fas fa-lightbulb"></i><span>Problem Solving</span></div>
@@ -635,7 +757,6 @@
               <div class="soft-item"><i class="fas fa-brain"></i><span>Critical Thinking</span></div>
             </div>
           </div>
-        </div>
       </div>
     </div>
   </section>
@@ -646,50 +767,57 @@
       <div class="section-label reveal-up">07 — Credentials</div>
       <h2 class="section-heading reveal-up">Certifications & Awards</h2>
 
+      <div class="gallery-controls">
+        <button type="button" aria-label="Previous credential">←</button>
+        <div class="gallery-meter" aria-hidden="true"><span></span></div>
+        <button type="button" aria-label="Next credential">→</button>
+      </div>
+      <div class="gallery" role="region" aria-label="Certification gallery" tabindex="0">
       <div class="certs-grid">
-        <div class="cert-card reveal-up">
-          <div class="cert-top"><div class="cert-icon-wrap"><img src="./assets/logos/snowflake.svg" alt="Snowflake" /></div><span class="cert-badge cert-badge--blue">Professional</span></div>
+        <div class="cert-card">
+          <div class="cert-top"><div class="cert-icon-wrap"><img loading="lazy" src="./assets/logos/snowflake.svg" alt="Snowflake" /></div><span class="cert-badge cert-badge--blue">Professional</span></div>
           <h3 class="cert-name">SnowPro Core Certification – COF 03</h3><p class="cert-org">Snowflake</p>
           <p class="cert-meta">Issued Nov 2026 · Expires Nov 2028</p><p class="cert-id">Credential ID 199735160</p>
           <div class="cert-footer"><span class="cert-year">Snowflake</span><a href="https://achieve.snowflake.com/ad2f5d57-9351-4b80-a958-c1e3e8f63db7" target="_blank" rel="noopener" class="cert-link-btn">Show credential <i class="fas fa-external-link-alt"></i></a></div>
         </div>
-        <div class="cert-card reveal-up">
-          <div class="cert-top"><div class="cert-icon-wrap"><img src="./assets/logos/microsoft.svg" alt="Microsoft" /></div><span class="cert-badge cert-badge--green">Associate</span></div>
+        <div class="cert-card">
+          <div class="cert-top"><div class="cert-icon-wrap"><img loading="lazy" src="./assets/logos/microsoft.svg" alt="Microsoft" /></div><span class="cert-badge cert-badge--green">Associate</span></div>
           <h3 class="cert-name">Microsoft Certified: Azure Databricks Data Engineer Associate</h3><p class="cert-org">Microsoft</p>
           <p class="cert-meta">Issued Oct 2026 · Expires Oct 2027</p><p class="cert-id">Credential ID 187EFE80962D72B3</p>
           <div class="cert-footer"><span class="cert-year">Microsoft</span><a href="https://learn.microsoft.com/en-in/users/thorajmamidala-8132/credentials/187efe80962d72b3?ref=https%3A%2F%2Fwww.linkedin.com%2F" target="_blank" rel="noopener" class="cert-link-btn">Show credential <i class="fas fa-external-link-alt"></i></a></div>
         </div>
-        <div class="cert-card reveal-up">
-          <div class="cert-top"><div class="cert-icon-wrap"><img src="./assets/logos/microsoft.svg" alt="Microsoft" /></div><span class="cert-badge cert-badge--green">Associate</span></div>
+        <div class="cert-card">
+          <div class="cert-top"><div class="cert-icon-wrap"><img loading="lazy" src="./assets/logos/microsoft.svg" alt="Microsoft" /></div><span class="cert-badge cert-badge--green">Associate</span></div>
           <h3 class="cert-name">Microsoft Certified: Fabric Data Engineer Associate</h3><p class="cert-org">Microsoft</p>
           <p class="cert-meta">Issued Oct 2026 · Expires Oct 2027</p><p class="cert-id">Credential ID 8FE1243FB39CA2D7</p>
           <div class="cert-footer"><span class="cert-year">Microsoft</span><a href="https://learn.microsoft.com/en-us/users/thorajmamidala-8132/credentials/8fe1243fb39ca2d7?ref=https%3A%2F%2Fwww.linkedin.com%2F" target="_blank" rel="noopener" class="cert-link-btn">Show credential <i class="fas fa-external-link-alt"></i></a></div>
         </div>
-        <div class="cert-card reveal-up">
-          <div class="cert-top"><div class="cert-icon-wrap"><img src="./assets/logos/snowflake.svg" alt="Snowflake" /></div><span class="cert-badge cert-badge--blue">Associate</span></div>
+        <div class="cert-card">
+          <div class="cert-top"><div class="cert-icon-wrap"><img loading="lazy" src="./assets/logos/snowflake.svg" alt="Snowflake" /></div><span class="cert-badge cert-badge--blue">Associate</span></div>
           <h3 class="cert-name">SOL-C01 SnowPro Associate: Platform</h3><p class="cert-org">Snowflake</p>
           <p class="cert-meta">Issued Jan 2026 · Expires Jan 2028</p><p class="cert-id">Credential ID S131074-260114-SOL</p>
           <div class="cert-footer"><span class="cert-year">Snowflake</span><a href="https://achieve.snowflake.com/4976bffa-d123-4024-b197-a0950d469a33#acc.1LRJulqn" target="_blank" rel="noopener" class="cert-link-btn">Show credential <i class="fas fa-external-link-alt"></i></a></div>
         </div>
-        <div class="cert-card reveal-up">
-          <div class="cert-top"><div class="cert-icon-wrap"><img src="./assets/logos/mongodb.png" alt="MongoDB Associate Database Administrator" /></div><span class="cert-badge cert-badge--purple">Database</span></div>
+        <div class="cert-card">
+          <div class="cert-top"><div class="cert-icon-wrap"><img loading="lazy" src="./assets/logos/mongodb.png" alt="MongoDB Associate Database Administrator" /></div><span class="cert-badge cert-badge--purple">Database</span></div>
           <h3 class="cert-name">MongoDB Associate Database Administrator</h3><p class="cert-org">MongoDB</p>
           <p class="cert-meta">Professional database credential</p><p class="cert-id">MongoDB Associate certification</p>
           <div class="cert-footer"><span class="cert-year">MongoDB</span><a href="https://www.credly.com/badges/0291d952-01ae-4360-9c59-35f7da63c88e/linked_in_profile" target="_blank" rel="noopener" class="cert-link-btn">Show credential <i class="fas fa-external-link-alt"></i></a></div>
         </div>
-        <div class="cert-card reveal-up">
-          <div class="cert-top"><div class="cert-icon-wrap"><img src="./assets/logos/aws.svg" alt="Amazon Web Services" /></div><span class="cert-badge cert-badge--blue">Foundational</span></div>
+        <div class="cert-card">
+          <div class="cert-top"><div class="cert-icon-wrap"><img loading="lazy" src="./assets/logos/aws.svg" alt="Amazon Web Services" /></div><span class="cert-badge cert-badge--blue">Foundational</span></div>
           <h3 class="cert-name">AWS Certified Cloud Practitioner</h3><p class="cert-org">Amazon Web Services</p>
           <p class="cert-meta">Foundational AWS Cloud credential</p><p class="cert-id">AWS Cloud Practitioner certification</p>
           <div class="cert-footer"><span class="cert-year">AWS</span><a href="https://www.credly.com/badges/6839869d-98cd-46a4-a2f2-69d6781285c1/linked_in_profile" target="_blank" rel="noopener" class="cert-link-btn">Show credential <i class="fas fa-external-link-alt"></i></a></div>
         </div>
-        <div class="cert-card reveal-up">
-          <div class="cert-top"><div class="cert-icon-wrap"><img src="./assets/logos/oracle.svg" alt="Oracle" /></div><span class="cert-badge cert-badge--purple">AI</span></div>
+        <div class="cert-card">
+          <div class="cert-top"><div class="cert-icon-wrap"><img loading="lazy" src="./assets/logos/oracle.svg" alt="Oracle" /></div><span class="cert-badge cert-badge--purple">AI</span></div>
           <h3 class="cert-name">Oracle Cloud Infrastructure 2025 Certified Generative AI Professional</h3><p class="cert-org">Oracle</p>
           <p class="cert-meta">2025 Oracle Generative AI credential</p><p class="cert-id">OCI 2025 Professional certification</p>
           <div class="cert-footer"><span class="cert-year">Oracle</span><a href="https://www.linkedin.com/in/thorajmamidala/" target="_blank" rel="noopener" class="cert-link-btn">View profile <i class="fas fa-external-link-alt"></i></a></div>
         </div>
 
+      </div>
       </div>
     </div>
   </section>
@@ -706,13 +834,13 @@
   <section class="section contact-section" id="contact">
     <div class="container">
       <div class="section-label reveal-up">08 — Contact</div>
-      <h2 class="section-heading reveal-up">Let's Connect</h2>
+      <h2 class="section-heading reveal-up">Let's <span>Connect</span><img loading="lazy" src="./assets/images/avatar.png" alt=""></h2>
       <p class="section-subheading reveal-up">
         Whether it's an opportunity, collaboration, or just a conversation about technology — I'd love to hear from you.
       </p>
 
       <div class="contact-layout">
-        <div class="contact-info reveal-up">
+        <div class="reveal-up">
           <div class="contact-info-card">
             <a href="tel:+919032200473" class="ci-item">
               <div class="ci-icon"><i class="fas fa-phone-alt"></i></div>
@@ -737,7 +865,8 @@
             </div>
           </div>
 
-          <div class="contact-socials">
+          <button class="copy-email" type="button"><i class="far fa-copy" aria-hidden="true"></i> <span aria-live="polite">Copy email address</span></button>
+          <div>
             <p class="cs-label">Find me on</p>
             <div class="cs-links">
               <a href="https://www.linkedin.com/in/thorajmamidala/" target="_blank" rel="noopener" class="cs-btn">
@@ -754,17 +883,17 @@
         </div>
 
         <div class="contact-form-wrap reveal-up">
-          <form class="contact-form" id="contactForm" novalidate>
+          <form class="contact-form" id="contactForm" action="mailto:thoraj2004@gmail.com" method="post" enctype="text/plain">
             <div class="form-row">
               <div class="form-group">
                 <label for="name">Full Name *</label>
-                <input type="text" id="name" name="name" placeholder="Your full name" required autocomplete="name" />
-                <span class="form-error" id="nameErr"></span>
+                <input type="text" id="name" aria-describedby="nameErr" name="name" placeholder="Your full name" required autocomplete="name" />
+                <span class="form-error" aria-live="polite" id="nameErr"></span>
               </div>
               <div class="form-group">
                 <label for="email">Email Address *</label>
-                <input type="email" id="email" name="email" placeholder="your@email.com" required autocomplete="email" />
-                <span class="form-error" id="emailErr"></span>
+                <input type="email" id="email" aria-describedby="emailErr" name="email" placeholder="your@email.com" required autocomplete="email" />
+                <span class="form-error" aria-live="polite" id="emailErr"></span>
               </div>
             </div>
             <div class="form-group">
@@ -773,24 +902,30 @@
             </div>
             <div class="form-group">
               <label for="message">Message *</label>
-              <textarea id="message" name="message" rows="5" placeholder="Tell me about your project or opportunity…" required></textarea>
-              <span class="form-error" id="msgErr"></span>
+              <textarea id="message" aria-describedby="msgErr" name="message" rows="5" placeholder="Tell me about your project or opportunity…" required></textarea>
+              <span class="form-error" aria-live="polite" id="msgErr"></span>
             </div>
-            <button type="submit" class="btn-submit">
-              <span>Send Message</span>
-              <i class="fas fa-paper-plane"></i>
-            </button>
+            <div class="draft-actions">
+              <button type="submit" class="btn-submit">
+                <span>Open email draft</span>
+                <i class="fas fa-paper-plane" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="copy-draft"><i class="far fa-copy" aria-hidden="true"></i> Copy draft</button>
+            </div>
+            <p class="draft-note" role="status">Review and send the message in your email app.</p>
           </form>
         </div>
       </div>
     </div>
   </section>
 
+  </main>
+
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
       <div class="footer-inner">
-        <div class="footer-left">
+        <div>
           <span class="footer-brand">
             <span class="footer-avatar"><img src="./assets/images/avatar.png" alt="Thoraj Mamidala" /></span>
             <span class="footer-logo">Thoraj Mamidala</span>
@@ -823,6 +958,16 @@
     <i class="fas fa-arrow-up"></i>
   </button>
 
-  <script src="script.js"></script>
+  <!-- Load the local animation libraries before the feature code. -->
+  <script src="./assets/vendor/gsap.min.js"></script>
+  <script src="./assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="./src/portrait/config.js"></script>
+  <script src="./src/portrait/particles.js"></script>
+  <script src="./src/portrait/interactive.js"></script>
+  <script src="./src/pull/config.js"></script>
+  <script src="./src/pull/sequence.js"></script>
+  <!-- The optional take overrides the defaults before the page starts. -->
+  <script src="./assets/animations/thoraj-pull/frames.js"></script>
+  <script src="./src/script.js"></script>
 </body>
 </html>
