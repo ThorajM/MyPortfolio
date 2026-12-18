@@ -1,4 +1,4 @@
-// See ANIMATION_ASSETS.md. The converter populates frames.js automatically.
+// See docs/ANIMATION_ASSETS.md. The converter only writes under assets/animations/thoraj-pull/.
 window.portraitPull = {
   scrollVh: 180,
   mobileScrollVh: 72,

@@ -1,3 +1,4 @@
+/* global ScrollImageSequence */
 /* Thoraj Mamidala • native scrolling and progressive enhancement */
 (() => {
   'use strict';
@@ -170,127 +171,7 @@
     });
   }
 
-  /* 3. Transparent, bounded, direction-aware image sequence.
-     A positive count (or the converter's inventory) opts in to networking. */
-  class ScrollImageSequence {
-    constructor(canvas, options, directory) {
-      this.canvas = canvas;
-      this.context = canvas.getContext('2d');
-      this.options = options;
-      this.directory = directory;
-      this.cache = new Map();
-      this.failed = new Set();
-      this.loading = new Set();
-      this.controller = new AbortController();
-      this.limit = options.cacheMB * 1024 ** 2 * (compact.matches ? .45 : 1);
-      this.bytes = 0;
-      this.direction = 1;
-      this.target = options.start;
-      this.queue = [];
-      this.active = true;
-      this.seek(options.start);
-    }
-
-    frameAt(p) {
-      const { start, grab, pull, release, final } = this.options;
-      const keys = [[.3, start], [.45, grab], [.48, pull[0]], [.75, pull[1]], [.85, release], [.96, final]];
-      for (let i = 1; i < keys.length; i++) {
-        const [a, from] = keys[i - 1];
-        const [b, to] = keys[i];
-        if (p <= b) return Math.round(mix(from, to, range(p, a, b)));
-      }
-      return final;
-    }
-
-    seek(frame) {
-      if (frame !== this.target) this.direction = Math.sign(frame - this.target);
-      this.target = frame;
-      const { start, count } = this.options;
-      const wanted = [frame];
-      for (let i = 1; i <= (compact.matches ? 5 : 10); i++) {
-        wanted.push(frame + i * this.direction);
-        if (i <= 3) wanted.push(frame - i * this.direction);
-      }
-      this.queue = wanted.filter(n => n >= start && n < start + count &&
-        !this.cache.has(n) && !this.failed.has(n) && !this.loading.has(n));
-      this.pump();
-    }
-
-    pump() {
-      while (this.active && this.loading.size < 2 && this.queue.length && this.failed.size < 8) {
-        this.load(this.queue.shift());
-      }
-    }
-
-    async load(n) {
-      const { signal } = this.controller;
-      this.loading.add(n);
-      try {
-        const filename = this.options.pattern.replace(/\{(0+)\}/, (_, zeros) => String(n).padStart(zeros.length, '0'));
-        const response = await fetch(this.directory + filename, { signal });
-        if (!response.ok) throw new Error('Missing frame');
-        const bitmap = await createImageBitmap(await response.blob());
-        if (signal.aborted) return bitmap.close();
-        this.cache.set(n, bitmap);
-        this.bytes += bitmap.width * bitmap.height * 4;
-        // Keep the closest poses even after a fast reversal or a scrollbar jump.
-        while (this.bytes > this.limit && this.cache.size > 1) {
-          const oldest = [...this.cache.keys()].sort((a, b) =>
-            Math.abs(b - this.target) - Math.abs(a - this.target))[0];
-          const victim = this.cache.get(oldest);
-          this.bytes -= victim.width * victim.height * 4;
-          victim.close();
-          this.cache.delete(oldest);
-        }
-        requestUpdate();
-      } catch {
-        if (!signal.aborted) this.failed.add(n);
-      } finally {
-        this.loading.delete(n);
-        this.pump();
-      }
-    }
-
-    draw(p, box) {
-      const frame = this.frameAt(p);
-      if (this.target !== frame) this.seek(frame);
-      let nearest;
-      for (const n of this.cache.keys()) {
-        if (nearest === undefined || Math.abs(frame - n) < Math.abs(frame - nearest)) nearest = n;
-      }
-      if (nearest === undefined || Math.abs(frame - nearest) > 6) return null;
-      const image = this.cache.get(nearest);
-      const ratio = Math.min(devicePixelRatio, compact.matches ? 1.25 : this.options.maxDpr);
-      const w = Math.round(box.w * ratio);
-      const h = Math.round(box.h * ratio);
-      const scale = Math.min(box.w / image.width, box.h / image.height);
-      const dw = image.width * scale;
-      const dh = image.height * scale;
-      const x = (box.w - dw) / 2;
-      const y = (box.h - dh) / 2;
-      if (this.last !== nearest || this.canvas.width !== w || this.canvas.height !== h) {
-        if (this.canvas.width !== w || this.canvas.height !== h) {
-          this.canvas.width = w;
-          this.canvas.height = h;
-        }
-        this.context.setTransform(ratio, 0, 0, ratio, 0, 0);
-        this.context.clearRect(0, 0, box.w, box.h);
-        this.context.drawImage(image, x, y, dw, dh);
-        this.last = nearest;
-      }
-      return { frame: nearest, x: box.x + x, y: box.y + y, w: dw, h: dh };
-    }
-
-    destroy() {
-      this.active = false;
-      this.controller.abort();
-      this.cache.forEach(bitmap => bitmap.close());
-      this.cache.clear();
-      this.canvas.width = this.canvas.height = 0;
-    }
-  }
-
-  /* 4. A curved sheet with an independent lip in front of the actor.
+  /* 3. A curved sheet with an independent lip in front of the actor.
      The two gaps let the foreground fingers cover the lip. */
   function websitePullEffect(config) {
     const paper = $('.paper');
@@ -343,7 +224,7 @@
     };
   }
 
-  /* 5. HeroScrollTransition. Sticky positioning pins the stage after the last
+  /* 4. HeroScrollTransition. Sticky positioning pins the stage after the last
      hero row enters, even if the content is taller than a phone screen. */
   function heroScrollTransition(config) {
     const opening = $('.opening');
@@ -368,8 +249,9 @@
     const nav = $('#navbar');
     const pull = websitePullEffect(config);
     const options = { ...config.sequence, ...window.portraitFrames };
-    if (!Array.isArray(options.pull) || options.pull.length !== 2 || typeof options.pattern !== 'string' ||
-        (options.count && (!window.createImageBitmap || !canvas.getContext('2d')))) {
+    const hasTiming = Array.isArray(options.pull) && options.pull.length === 2 && typeof options.pattern === 'string';
+    if (options.count && (!hasTiming || typeof ScrollImageSequence !== 'function' ||
+        !window.createImageBitmap || !canvas.getContext('2d'))) {
       options.count = 0;
     }
     const position = config.portrait;
@@ -399,8 +281,7 @@
       distance = pin ? h * (compact.matches ? config.mobileScrollVh : config.scrollVh) / 100 : 0;
       opening.style.setProperty('--travel', px(distance));
       $('#about').style.scrollMarginTop = px(intro.offsetHeight - navHeight - 16);
-      const directory = compact.matches && options.mobileDirectory || options.directory;
-      if (sequence && (!pin || sequence.directory !== directory)) discard();
+      if (sequence && (!pin || sequence.compact !== compact.matches)) discard();
       if (!pin) {
         trigger?.kill();
         trigger = null;
@@ -465,7 +346,7 @@
       const center = box.h > width * .9 ? expand : move;
       let pose = null;
       if (options.count > 0 && p < 1) {
-        sequence ??= new ScrollImageSequence(canvas, options, compact.matches && options.mobileDirectory || options.directory);
+        sequence ??= new ScrollImageSequence(canvas, options, compact.matches, requestUpdate);
         if (p >= .22) pose = sequence.draw(p, box);
       }
       const exit = phase(p, pose ? .85 : .75, .985);
@@ -527,7 +408,7 @@
     });
   }
 
-  /* 6. Animated headings, line-by-line biography and responsive controls */
+  /* 5. Animated headings, line-by-line biography and responsive controls */
   function revealContent() {
     const marquee = new IntersectionObserver(entries => entries.forEach(entry => {
       entry.target.classList.toggle('visible', entry.isIntersecting);
@@ -594,7 +475,7 @@
     serviceLayout();
   }
 
-  /* 7. Pipeline and experience timeline */
+  /* 6. Pipeline and experience timeline */
   function dataPipeline() {
     const pipeline = $('.pipeline');
     const flow = $('.flow');
@@ -641,7 +522,7 @@
     });
   }
 
-  /* 8. Stacked projects and filtering */
+  /* 7. Stacked projects and filtering */
   function projectOptions(container, select, initial = 0) {
     const buttons = $$('button', container);
     function activate(index) {
@@ -768,7 +649,7 @@
     }));
   }
 
-  /* 9. SkillsVisualization. Connections use the category and shared workflows. */
+  /* 8. SkillsVisualization. Connections use the category and shared workflows. */
   function skillsVisualization() {
     const map = $('.skill-map');
     const svg = $('.connections');
@@ -823,7 +704,7 @@
     measurements.push(() => show($('button:hover, button:focus-visible', map) || selected));
   }
 
-  /* 10. CertificationGallery. Vertical scroll and keyboard share one position. */
+  /* 9. CertificationGallery. Vertical scroll and keyboard share one position. */
   function certificationGallery() {
     const section = $('#certifications');
     const panel = $('.container', section);
@@ -889,7 +770,7 @@
     });
   }
 
-  /* 11. Navigation, scroll progress and magnetic primary actions */
+  /* 10. Navigation, scroll progress and magnetic primary actions */
   function navigation() {
     const navbar = $('#navbar');
     const burger = $('#navBurger');
@@ -967,7 +848,7 @@
     });
   }
 
-  /* 12. Contact form and clipboard feedback */
+  /* 11. Contact form and clipboard feedback */
   const copy = $('.copy-email');
   let confirmation;
   copy.addEventListener('click', async () => {
@@ -1044,7 +925,7 @@
     window.location.href = form.action + '?subject=' + encodeURIComponent(subject()) + '&body=' + encodeURIComponent(message());
   });
 
-  /* 13. DYNAMIC EXPERIENCE DURATIONS ------------------------------------
+  /* 12. DYNAMIC EXPERIENCE DURATIONS ------------------------------------
      data-start="YYYY-MM" and optional data-end="YYYY-MM" (omit = present).
      Counts both start and end months inclusively, like LinkedIn.        */
   const monthsBetween = (start, end) => {
@@ -1070,7 +951,7 @@
   const years = Math.floor(monthsBetween($('#siemensDuration').dataset.start) / 12);
   $('.hstat[href="#experience"] .hstat-num').textContent = years + '+';
 
-  /* 14. Bind once. Layout changes invalidate the cached measurements. */
+  /* 13. Bind once. Layout changes invalidate the cached measurements. */
   if (!('IntersectionObserver' in window)) return;
   heroSection();
   if (window.portraitPull) heroScrollTransition(window.portraitPull);

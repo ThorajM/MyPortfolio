@@ -1,6 +1,6 @@
 # The interactive portrait
 
-Serve the folder with `python3 -m http.server 4173` and visit [the local preview](http://127.0.0.1:4173). Use a fresh tab to replay the first visit. The session flag is `thoraj.hero.seen`. Scrolling, clicking or focusing a link completes the introduction immediately.
+Serve the repository root with `python3 -m http.server 4173` and visit [the local preview](http://127.0.0.1:4173). Use a fresh tab to replay the first visit. The session flag is `thoraj.hero.seen`. Scrolling, clicking or focusing a link completes the introduction immediately.
 
 ## Three ways to see the photograph
 
@@ -12,12 +12,12 @@ The photograph stays available without JavaScript, with reduced motion or if can
 
 ## Change the artwork or timing
 
-1. Export a transparent WebP from the original crossed-arms photo. Keep the head centred, the elbows intact and the torso flush with the bottom. The current 524 × 716 cutout uses the subject area of the 1400 × 781 original. The source file is unchanged. Serve the replacement from the same site so Canvas can read it.
+1. Export a transparent WebP from the [original crossed-arms photo](../assets/images/studio/profile.png). Keep the head centred, the elbows intact and the torso flush with the bottom. The current 524 × 716 cutout uses the subject area of the 1400 × 781 original. The source file is unchanged. Serve the replacement from the same site so Canvas can read it.
 2. Replace `assets/images/thoraj-cutout.webp` or update the preload and both `.subject` images in `index.html`. Set their width, height and alt text to match. Keep the duplicate About image decorative.
-3. Edit [the portrait configuration](assets/animations/portrait/config.js). The centre and radii in `face` are fractions of the image. Check the default Scan position, then move over the eyes and jacket in Data view.
+3. Edit [the portrait configuration](../src/portrait/config.js). The centre and radii in `face` are fractions of the image. Check the default Scan position, then move over the eyes and jacket in Data view.
 4. Use `quality` for target point counts and pixel ratio limits. The renderer reduces both on constrained devices. Adjust `particles.size`, `radius`, `push`, `returnMs` and the ordered palette of CSS tokens for the point print. Use `scanner` for lens size, keyboard step and feathering, and `depth` for layer travel in CSS pixels.
 5. Change `entranceMs` to scale the 2.2-second introduction, including the name masks and counters. The default progresses from scattering through assembly at 0.3–1.3 seconds, photographic reveal at 1.3–1.8 and controls and statistics at 1.8–2.2.
-6. In `styles.css` sections 7 and 21, adjust `--portrait-height` on `.hero-profile` for the resting size. Position the whole figure as a unit to preserve image and canvas alignment. For the centred scroll pose use `portrait.x`, `portrait.y` and `portrait.scale` in [the pull configuration](assets/animations/thoraj-pull/config.js).
+6. In [src/styles.css](../src/styles.css) sections 7 and 21, adjust `--portrait-height` on `.hero-profile` for the resting size. Position the whole figure as a unit to preserve image and canvas alignment. For the centred scroll pose use `portrait.x`, `portrait.y` and `portrait.scale` in [the pull configuration](../src/pull/config.js).
 
 ## Enable real hand movement
 

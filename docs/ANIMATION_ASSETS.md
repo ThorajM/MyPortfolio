@@ -1,6 +1,6 @@
 # Preparing the portrait pull
 
-The hero, scroll transition and About section share the transparent crossed-arms photograph in `assets/images/thoraj-cutout.webp`. The original `assets/images/profile.png` is intact. The page uses the cutout for the Human, Data and Scan views and the still-image pull. See [the portrait guide](HERO_ANIMATION.md) for sizing, sampling and timing.
+The hero, scroll transition and About section share the transparent crossed-arms photograph in `assets/images/thoraj-cutout.webp`. The original `assets/images/studio/profile.png` is intact. The page uses the cutout for the Human, Data and Scan views and the still-image pull. See [the portrait guide](HERO_ANIMATION.md) for sizing, sampling and timing.
 
 ## Capture
 
@@ -13,7 +13,7 @@ For animated hand movement, supply one continuous recording with a transparent b
 
 ### Optional image-to-video prompt
 
-Use the original crossed-arms photograph in `assets/images/profile.png` as an identity and pose reference. Allow extra space above the head when framing the shot. The website draws the paper and the moving lines.
+Use the original crossed-arms photograph in `assets/images/studio/profile.png` as an identity and pose reference. Allow extra space above the head when framing the shot. The website draws the paper and the moving lines.
 
 > Create one continuous seven-second studio shot of the person in my reference portrait. Preserve my face, hair, natural skin texture, black blazer, T-shirt and lighting throughout. Frame me waist-up against a plain, evenly lit backdrop. Lock the camera at eye level. Leave enough space to see both hands above my head. Start with my arms folded and eyes on the camera. After one second, uncross my arms, look down and lean forward slightly. At two seconds, curl both hands around an invisible horizontal edge at waist height, shoulder-width apart. Lift both hands together with steady effort until the edge is above my head at five seconds. Open my fingers to release, lower my arms and return to the starting pose. Hold still for the final half second. Keep every finger and both elbows in frame. Exclude visible props, graphics, text, cuts, zooms and camera movement.
 
@@ -32,7 +32,6 @@ The helper checks for an alpha channel, writes two sizes of the same take and up
 
 ```text
 assets/animations/thoraj-pull/
-  config.js                  shared settings and manual sequence defaults
   frames.js                  null for the static portrait or an active take
   take-xxxxxx/
     desktop/frame-0001.webp  up to 1200 px high
@@ -40,7 +39,7 @@ assets/animations/thoraj-pull/
   hands.json                 optional tracking data
 ```
 
-Open [the local preview](http://127.0.0.1:4173/). The browser combines `config.js` with the generated take in `frames.js`. Fields in the take take precedence over matching fields in `config.js` under `sequence`. The generated timings are starting estimates. Inspect the actual poses and adjust them in `frames.js`.
+Open [the local preview](http://127.0.0.1:4173/). The browser reads [src/pull/config.js](../src/pull/config.js) and the generated [frames.js](../assets/animations/thoraj-pull/frames.js). Fields in the take override the matching defaults under `sequence`. The generated timings are starting estimates. Inspect the actual poses and adjust them in `frames.js`.
 
 For a manual conversion, use a new, empty folder. The following example assumes a transparent source. Repeat for mobile using height 720 and quality 80.
 
@@ -52,7 +51,7 @@ ffmpeg -i transparent.mov -an \
   assets/animations/thoraj-pull/desktop/frame-%04d.webp
 ```
 
-For manual files, either set `sequence.count` and the directories in `config.js` with a null take, or set `frames.js` to a complete take. Directory URLs are relative to `index.html` and end in a slash. Here is a sample for 210 frames.
+For manual files, either set `sequence.count` and the directories in `src/pull/config.js` with a null take, or set `frames.js` to a complete take. Directory URLs are relative to `index.html` and end in a slash. Here is a sample for 210 frames.
 
 ```js
 window.portraitFrames = {
