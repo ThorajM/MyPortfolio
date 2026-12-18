@@ -4,9 +4,9 @@
 
 I’m a software developer at Siemens Healthineers. This portfolio brings together my work in data engineering, cloud platforms and AI systems. The opening portrait illustrates how individual data points can form a recognisable image.
 
-![Desktop portfolio showing Thoraj Mamidala’s introduction and interactive portrait](docs/previews/desktop.png)
+##![Desktop portfolio showing Thoraj Mamidala’s introduction and interactive portrait](docs/previews/desktop.png)
 
-[Mobile layout](docs/previews/mobile.png) · [Data portrait](docs/previews/data.png) · [Scan view](docs/previews/scan.png) · [Mobile Scan](docs/previews/mobile-scan.png)
+##[Mobile layout](docs/previews/mobile.png) · [Data portrait](docs/previews/data.png) · [Scan view](docs/previews/scan.png) · [Mobile Scan](docs/previews/mobile-scan.png)
 
 ## Quick start
 
